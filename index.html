@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Mr Darcy's Whist</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,12 +33,14 @@
     html, body {
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
       background: #0d141a;
       color: #f5efe2;
       font-family: var(--font-book);
       -webkit-font-smoothing: antialiased;
       user-select: none;
+      touch-action: manipulation;
     }
 
     /* =========================================================================
@@ -196,13 +200,14 @@
     .envelopes-desk {
       position: relative;
       z-index: 6;
-      min-height: 100vh;
-      padding: 34px clamp(20px, 4vw, 52px) 44px;
+      min-height: 100%;
+      min-height: 100dvh;
+      padding: max(24px, env(safe-area-inset-top)) clamp(20px, 4vw, 52px) max(40px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 28px;
+      justify-content: flex-start;
+      gap: 24px;
       transition: opacity 420ms ease;
     }
 
@@ -210,10 +215,7 @@
     .envelopes-desk.fade-out { opacity: 0; pointer-events: none; }
 
     .desk-topbar {
-      position: absolute;
-      top: 24px;
-      left: clamp(24px, 4vw, 48px);
-      right: clamp(24px, 4vw, 48px);
+      width: min(1140px, 100%);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -222,6 +224,11 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: #d8b975;
+      margin-bottom: auto;
+    }
+
+    .envelopes-row {
+      margin-bottom: auto;
     }
 
     .desk-header { text-align: center; max-width: 640px; }
@@ -1000,21 +1007,248 @@
     .rules-list li { margin-bottom: 8px; }
     .rules-list strong { color: #162635; font-weight: 600; }
 
+    .mobile-trump-wrap { display: none; }
+    .mobile-trump-red { color: var(--scarlet); }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS: IPAD LANDSCAPE, IPAD PORTRAIT & IPHONE
+    ========================================================================= */
+    @media (max-width: 1120px) {
+      .whist-arena { grid-template-columns: 205px 1fr 205px; padding: 0 18px 12px; }
+      .portrait-vignette-wrap { width: 68px; height: 84px; }
+      .char-name { font-size: 17.5px; }
+      .trumps-plaque { right: -74px; width: 60px; padding: 7px 4px; }
+      .wcard { width: 78px; height: 110px; }
+      .hand-fan .wcard { margin-left: -14px; }
+    }
+
     @media (max-width: 860px) {
-      .table-header { padding: 10px 12px 4px; flex-wrap: wrap; }
+      .mobile-trump-wrap { display: inline-flex; align-items: baseline; gap: 5px; }
+      .trumps-plaque { display: none; }
       .room-tag { display: none; }
-      .whist-arena { grid-template-columns: 150px 1fr 150px; padding: 2px 10px 10px; }
+      .table-header {
+        padding: max(12px, env(safe-area-inset-top)) 14px 6px;
+        flex-wrap: wrap;
+        row-gap: 7px;
+      }
+      .brand-title { font-size: 21px; }
+      .score-ribbon { order: 3; width: 100%; justify-content: center; padding: 5px 12px; font-size: 12.5px; }
+      .whist-arena {
+        grid-template-columns: 118px 1fr 118px;
+        padding: 4px 12px max(12px, env(safe-area-inset-bottom));
+      }
+      .seat-west, .seat-east { align-items: center; padding: 0; }
+      .seat-west .portrait-ensemble,
+      .seat-east .portrait-ensemble {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 4px;
+      }
+      .seat-east .seat-placard,
+      .seat-west .seat-placard { align-items: center; }
+      .seat-east .seat-name-row,
+      .seat-west .seat-name-row { flex-direction: row; justify-content: center; gap: 5px; }
+      .seat-east .counters-tray,
+      .seat-west .counters-tray { flex-direction: row; justify-content: center; }
+      .seat-west .speech-slip { left: 0; right: auto; text-align: left; }
+      .seat-east .speech-slip { right: 0; left: auto; text-align: right; }
       .portrait-vignette-wrap { width: 58px; height: 72px; }
-      .char-name { font-size: 15px; }
-      .ai-fan, .trumps-plaque { display: none; }
-      .wcard { width: 64px; height: 92px; padding: 5px; }
-      .hand-fan .wcard { margin-left: -22px; }
-      .wcard-rank { font-size: 16px; }
-      .wcard-center { font-size: 24px; }
-      .trick-slot .wcard { width: 58px; height: 84px; }
-      .trick-felt-ring { width: 210px; height: 184px; }
+      .char-name { font-size: 15.5px; }
+      .ai-fan { display: none; }
+      .trick-felt-ring { width: min(260px, 54vw); height: min(194px, 28vh); }
+      .trick-slot { width: 62px; height: 88px; }
+      .trick-slot .wcard { width: 60px; height: 86px; padding: 5px; }
+      .trick-slot .wcard-rank { font-size: 15.5px; }
+      .trick-slot .wcard-center { font-size: 22px; }
+      .trick-slot.pos-west { left: 10px; }
+      .trick-slot.pos-east { right: 10px; }
+      .wcard { width: 72px; height: 102px; padding: 6px; }
+      .hand-fan .wcard { margin-left: -14px; }
+      .wcard-rank { font-size: 17.5px; }
+      .wcard-center { font-size: 26px; }
+      .wcard-center.court { font-size: 28px; }
+    }
+
+    @media (max-width: 600px) {
+      /* Splash: candlelit card table glowing in upper half, clean thumb menu below */
+      .title-screen {
+        align-items: flex-end;
+        justify-content: center;
+        background-position: 74% 24%;
+        padding: max(20px, env(safe-area-inset-top)) 22px max(34px, env(safe-area-inset-bottom));
+        box-shadow:
+          inset 0 0 0 5px #2b1b10,
+          inset 0 0 0 6px rgba(214, 180, 108, 0.42);
+      }
+      .title-screen::before {
+        background: linear-gradient(180deg,
+          rgba(14, 11, 9, 0.10) 0%,
+          rgba(14, 11, 9, 0.34) 36%,
+          rgba(14, 11, 9, 0.88) 64%,
+          rgba(14, 11, 9, 0.96) 100%);
+      }
+      .splash-menu {
+        width: 100%;
+        max-width: 340px;
+        align-items: center;
+        text-align: center;
+      }
+      .splash-wordmark { font-size: 42px; margin-bottom: 8px; }
+      .splash-epigraph { font-size: 16.5px; margin-bottom: 18px; }
+      .splash-rule { width: 160px; margin-bottom: 20px; background: linear-gradient(90deg, transparent, rgba(226, 194, 124, 0.65), transparent); }
+      .splash-btn-stack { width: 100%; gap: 10px; }
+      .btn-splash-primary, .btn-splash-secondary { padding: 13px 18px; font-size: 14.5px; }
+      .splash-footer-link { margin-top: 16px; }
+
+      /* Season Envelopes & Dark Invitation Programme on iPhone */
+      .season-screen {
+        box-shadow:
+          inset 0 0 0 5px #2b1b10,
+          inset 0 0 0 6px rgba(214, 180, 108, 0.42);
+        -webkit-overflow-scrolling: touch;
+      }
+      .envelopes-desk { padding: max(18px, env(safe-area-inset-top)) 16px max(34px, env(safe-area-inset-bottom)); gap: 18px; }
+      .desk-title { font-size: 34px; }
+      .desk-sub { font-size: 15.5px; }
+      .envelopes-row { gap: 22px; }
+      .envelope-wrap { height: 186px; max-width: 316px; }
+      .env-flap { height: 110px; }
+      .wax-seal { top: 94px; width: 42px; height: 42px; font-size: 20px; }
+      .env-address { bottom: 14px; }
+      .env-address-main { font-size: 17.5px; }
+      .env-card-peek { top: 32px; height: 142px; }
+
+      .programme-outer { padding: max(16px, env(safe-area-inset-top)) 12px max(28px, env(safe-area-inset-bottom)); }
+      .dark-programme { padding: 20px 16px 24px; width: 100%; }
+      .season-tabs { gap: 12px; margin-bottom: 14px; }
+      .stab { font-size: 10.5px; letter-spacing: 0.13em; }
+      .inv-title { font-size: 34px; }
+      .inv-invite-line { font-size: 14.5px; }
+      .inv-row { grid-template-columns: 54px 1fr; gap: 8px 12px; padding: 14px 2px; }
+      .house-sketch { width: 54px; height: 36px; }
+      .inv-house { font-size: 22px; }
+      .inv-date-inline { font-size: 13px; }
+      .inv-guests { font-size: 13.5px; }
+      .inv-right {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+        padding-top: 4px;
+        min-width: 0;
+      }
+
+      /* Cinematic Chapter Curtain on iPhone */
+      .chapter-curtain { padding: max(22px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom)); overflow-y: auto; }
+      .chapter-stage { gap: 13px; }
+      .cine-title { font-size: 34px; }
+      .cine-line { font-size: 16.5px; line-height: 1.48; }
+      .cine-objective { padding: 11px 12px; font-size: 14.5px; }
+      .cine-upcoming { font-size: 12px; }
+      .cine-skip { bottom: max(14px, env(safe-area-inset-bottom)); right: 16px; }
+
+      /* Card Table on iPhone Portrait (375px - 430px) */
+      .room-stage {
+        box-shadow:
+          inset 0 0 0 5px #332013,
+          inset 0 0 0 6px rgba(214, 180, 108, 0.45),
+          inset 0 0 68px rgba(4, 10, 16, 0.68);
+      }
+      .table-header { padding: max(10px, env(safe-area-inset-top)) 10px 4px; gap: 6px; }
+      .brand-title { font-size: 19px; }
+      .header-actions { gap: 5px; }
+      .hdr-btn { font-size: 12px; padding: 4px 8px; }
+      .score-ribbon { gap: 8px; padding: 4px 10px; font-size: 11.5px; }
+      .score-val { font-size: 14px; }
+      .score-lbl { font-size: 9.5px; }
+
+      .whist-arena {
+        grid-template-columns: 80px 1fr 80px;
+        padding: 2px 8px max(10px, env(safe-area-inset-bottom));
+      }
+      .seat-north .portrait-ensemble { gap: 8px; }
+      .seat-north .portrait-vignette-wrap { width: 48px; height: 58px; }
+      .seat-west .portrait-vignette-wrap,
+      .seat-east .portrait-vignette-wrap { width: 48px; height: 58px; }
+      .char-name { font-size: 13px; max-width: 78px; overflow: hidden; text-overflow: ellipsis; }
+      .seat-north .char-name { font-size: 15px; max-width: none; }
+      .char-pts { font-size: 10.5px; }
+      .seat-west .char-pts, .seat-east .char-pts { display: none; }
+      .pearl-chip { width: 8px; height: 11px; }
+      .contract-pill { font-size: 9.5px; padding: 1px 5px; letter-spacing: 0.08em; }
+      .dealer-seal { width: 16px; height: 16px; font-size: 9px; bottom: 2px; right: 2px; }
+
+      .speech-slip { max-width: 150px; font-size: 12px; padding: 4px 8px; }
+      .story-objective-bar { font-size: 11.5px; padding: 4px 9px; }
+
+      .trick-felt-ring { width: min(198px, 52vw); height: 160px; }
+      .trick-slot { width: 52px; height: 74px; }
+      .trick-slot .wcard { width: 50px; height: 72px; padding: 4px; border-radius: 4px; }
+      .trick-slot .wcard-rank { font-size: 14px; }
+      .trick-slot .wcard-suit-sm { font-size: 10px; }
+      .trick-slot .wcard-center { font-size: 20px; }
+      .trick-slot .wcard-center.court { font-size: 21px; }
+      .trick-slot .wcard-bot { font-size: 9px; }
       .trick-slot.pos-west { left: 6px; }
       .trick-slot.pos-east { right: 6px; }
+      .centre-turn-bar { min-height: 30px; }
+      .centre-turn-primary { font-size: 11.5px; letter-spacing: 0.16em; }
+      .trick-status-note { font-size: 12px; }
+
+      /* Bidding Strip & Fanned 7-Card Hand on iPhone */
+      .bid-strip { padding: 8px 10px 7px; max-width: 96vw; }
+      .bid-strip-title { font-size: 17px; }
+      .bid-strip-sub { font-size: 12px; }
+      .bid-btn-row { gap: 4px; }
+      .bid-btn { width: 34px; height: 34px; font-size: 16px; }
+      .bid-hook-note { font-size: 11px; }
+
+      .hand-fan { padding: 8px 4px 2px; min-height: 102px; }
+      .wcard { width: 60px; height: 86px; padding: 4px 5px; border-radius: 4px; }
+      .hand-fan .wcard { margin-left: -13px; }
+      .hand-fan .wcard.legal { transform: translateY(-5px); }
+      .hand-fan .wcard.legal:hover { transform: translateY(-13px); }
+      .wcard-rank { font-size: 15.5px; }
+      .wcard-suit-sm { font-size: 10.5px; }
+      .wcard-center { font-size: 22px; }
+      .wcard-center.court { font-size: 23px; }
+      .wcard-center.court::before { inset: 2px 7px; }
+      .wcard-bot { font-size: 9.5px; }
+      .south-counter-bar { margin-top: 5px; padding: 4px 12px; gap: 9px; }
+      .south-you-lbl { font-size: 15px; }
+
+      .coach-bar { bottom: 148px; font-size: 13px; padding: 7px 12px; }
+
+      /* Modals & Golf Scorecard on iPhone */
+      .quiet-sheet { padding: 22px 18px 20px; width: 95vw; }
+      .scorecard-sheet { padding: 18px 12px 18px; max-height: 88dvh; }
+      .sheet-title { font-size: 24px; }
+      .sheet-quote { font-size: 14px; }
+      .golf-table { font-size: 12px; }
+      .golf-table th { font-size: 9.5px; padding: 6px 3px; }
+      .golf-table td { padding: 4px 3px; }
+      .golf-round-cell { font-size: 12.5px; }
+    }
+
+    @media (max-width: 378px) {
+      .wcard { width: 56px; height: 82px; }
+      .hand-fan .wcard { margin-left: -13px; }
+      .bid-btn { width: 31px; height: 32px; font-size: 15px; }
+      .whist-arena { grid-template-columns: 74px 1fr 74px; }
+    }
+
+    /* Short Landscape Phones (e.g. iPhone Landscape 844x390) */
+    @media (max-height: 500px) and (min-width: 601px) {
+      .table-header { padding: 6px 14px 2px; }
+      .portrait-vignette-wrap { width: 48px; height: 58px; }
+      .ai-fan { display: none; }
+      .trick-felt-ring { height: 126px; width: 240px; }
+      .trick-slot .wcard { width: 46px; height: 64px; padding: 3px; }
+      .hand-fan { min-height: 84px; padding-top: 4px; }
+      .wcard { width: 58px; height: 80px; padding: 4px; }
+      .south-counter-bar { margin-top: 3px; padding: 3px 10px; }
     }
   </style>
 </head>
@@ -2181,21 +2415,26 @@
       } else objBar.classList.add('hidden');
 
       const ribbon = document.getElementById('score-ribbon');
+      const mobileTrump = match.trumpSuit
+        ? `<span class="mobile-trump-wrap"><span class="score-sep">&middot;</span><span class="score-lbl">Trumps</span><span class="score-val ${isRed(match.trumpSuit) ? 'mobile-trump-red' : ''}">${match.trumpSuit}</span></span>`
+        : `<span class="mobile-trump-wrap"><span class="score-sep">&middot;</span><span class="score-val">NT</span></span>`;
       if (isStory) {
         ribbon.innerHTML = `
           <span class="score-pair"><span class="score-lbl">Your Call</span><span class="score-val">${match.cTricks.south} / 2</span></span>
           <span class="score-sep">&middot;</span>
           <span class="score-pair"><span class="score-lbl">Darcy</span><span class="score-val">${match.cTricks.north} / 1</span></span>
+          ${mobileTrump}
         `;
       } else if (isSeason) {
         ribbon.innerHTML = `
-          <span class="score-pair"><span class="score-lbl">Score</span><span class="score-val">${match.cScores.south}</span><span class="score-sub">/ ${match.activeHouse.target} target</span></span>
+          <span class="score-pair"><span class="score-lbl">Score</span><span class="score-val">${match.cScores.south}</span><span class="score-sub">/ ${match.activeHouse.target}</span></span>
           <span class="score-sep">&middot;</span>
           <span class="score-pair"><span class="score-lbl">Hand</span><span class="score-val">${match.handNum}/${match.cSchedule.length}</span><span class="score-sub">(${match.handSize}c)</span></span>
+          ${mobileTrump}
         `;
       } else {
         const myCall = match.cBids.south != null ? `${match.cTricks.south} / ${match.cBids.south}` : 'Calling';
-        ribbon.innerHTML = `<span class="score-pair"><span class="score-lbl">Single Hand</span><span class="score-val">${myCall}</span></span>`;
+        ribbon.innerHTML = `<span class="score-pair"><span class="score-lbl">Single Hand</span><span class="score-val">${myCall}</span></span>${mobileTrump}`;
       }
 
       const plaque = document.getElementById('trumps-plaque');

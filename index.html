@@ -233,7 +233,7 @@
 
     .season-screen.hidden { display: none; }
 
-    /* SINGLE SEASON I WAX-SEALED INVITATION SPLASH + QUIET ONWARD LINKS */
+    /* SINGLE SEASON I WAX-SEALED INVITATION SPLASH (PURE BACKGROUND + ENVELOPE ONLY) */
     .envelopes-desk {
       position: relative;
       z-index: 6;
@@ -243,80 +243,56 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      gap: 22px;
-      transition: opacity 420ms ease;
+      justify-content: center;
+      transition: opacity 460ms ease;
     }
 
     .envelopes-desk.hidden { display: none; }
     .envelopes-desk.fade-out { opacity: 0; pointer-events: none; }
 
     .desk-topbar {
-      width: min(860px, 100%);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      position: fixed;
+      top: max(22px, env(safe-area-inset-top));
+      left: clamp(20px, 4vw, 48px);
+      z-index: 12;
       font-family: var(--font-plate);
       font-size: 12px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: #d8b975;
-      margin-bottom: auto;
     }
 
     .single-env-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
-      margin-bottom: auto;
+      justify-content: center;
       width: 100%;
-    }
-
-    .desk-header { text-align: center; max-width: 560px; }
-
-    .desk-kicker {
-      font-family: var(--font-plate);
-      font-size: 11.5px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      margin-bottom: 6px;
-    }
-
-    .desk-title {
-      font-family: var(--font-brand);
-      font-size: clamp(34px, 4.4vw, 48px);
-      font-weight: 700;
-      color: #fbf5e7;
-      line-height: 1.04;
-      letter-spacing: -0.015em;
-      text-shadow: 0 4px 22px rgba(0,0,0,0.62);
-    }
-
-    .desk-sub {
-      font-size: 17.5px;
-      font-style: italic;
-      color: rgba(242, 232, 210, 0.88);
-      margin-top: 8px;
     }
 
     .envelope-wrap {
       position: relative;
-      width: min(440px, 88vw);
-      height: 274px;
+      width: min(460px, 88vw);
+      height: 288px;
       perspective: 1200px;
       cursor: pointer;
-      transition: transform 220ms ease;
+      opacity: 0;
+      transform: translateY(20px) scale(0.97);
+      transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .envelope-wrap:hover { transform: translateY(-4px); }
+    .envelope-wrap.arrived {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .envelope-wrap.arrived:hover { transform: translateY(-3px) scale(1.005); }
 
     .env-back {
       position: absolute;
       inset: 0;
       border-radius: 3px;
-      box-shadow: 0 28px 68px rgba(3, 8, 14, 0.74);
+      box-shadow: 0 32px 80px rgba(3, 8, 14, 0.78);
     }
 
     /* Season I: Cream Country Rag-Paper */
@@ -332,14 +308,18 @@
     .env-s1 .env-address-sub { color: #7a6134; }
     .env-s1 .wax-seal { background: radial-gradient(circle at 36% 32%, #b53439 0%, #7d1a1f 58%, #4d0d11 100%); color: #f3d79e; }
 
+    /* Matching Warm Cream Parchment Invitation Card sliding out of the Envelope */
     .env-card-peek {
       position: absolute;
       left: 22px;
       right: 22px;
       top: 48px;
-      height: 196px;
-      background: linear-gradient(180deg, #16212b 0%, #0f171f 100%);
-      border: 1px solid #c9a155;
+      height: 204px;
+      background:
+        radial-gradient(ellipse at 50% 25%, rgba(255, 253, 245, 0.85) 0%, transparent 72%),
+        linear-gradient(180deg, #fbf6e9 0%, #efe3c9 100%);
+      border: 1px solid #b69354;
+      box-shadow: inset 0 0 0 5px #faf4e4, inset 0 0 0 6px rgba(168, 134, 72, 0.38);
       border-radius: 2px;
       display: flex;
       flex-direction: column;
@@ -350,12 +330,13 @@
       text-align: center;
       opacity: 0;
       transform: translateY(0);
-      transition: transform 740ms cubic-bezier(0.22, 1, 0.36, 1) 220ms, opacity 240ms ease 180ms, box-shadow 740ms ease 220ms;
+      transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1) 240ms, opacity 240ms ease 180ms, box-shadow 780ms ease 240ms;
       z-index: 2;
     }
 
-    .env-card-peek-kicker { font-family: var(--font-plate); font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-bright); }
-    .env-card-peek-title { font-family: var(--font-brand); font-size: 26px; font-weight: 700; color: #fbf5e7; }
+    .env-card-peek-kicker { font-family: var(--font-plate); font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: #8c6a2d; }
+    .env-card-peek-title { font-family: var(--font-brand); font-size: 27px; font-weight: 700; color: #172430; }
+    .env-card-peek-sub { font-size: 14px; font-style: italic; color: #544634; }
 
     .env-front-pocket {
       position: absolute;
@@ -370,7 +351,7 @@
 
     .env-address {
       position: absolute;
-      bottom: 24px;
+      bottom: 26px;
       left: 16px;
       right: 16px;
       z-index: 4;
@@ -379,16 +360,16 @@
       transition: opacity 280ms ease;
     }
 
-    .env-address-main { font-family: var(--font-brand); font-size: 22px; font-style: italic; line-height: 1.15; }
+    .env-address-main { font-family: var(--font-brand); font-size: 23px; font-style: italic; line-height: 1.15; }
     .env-address-sub { font-family: var(--font-plate); font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; margin-top: 5px; }
 
     .env-flap {
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 162px;
+      height: 170px;
       z-index: 5;
       transform-origin: top center;
-      transition: transform 580ms cubic-bezier(0.32, 0.08, 0.22, 1);
+      transition: transform 620ms cubic-bezier(0.32, 0.08, 0.22, 1);
       pointer-events: none;
     }
 
@@ -403,10 +384,10 @@
     .wax-seal {
       position: absolute;
       left: 50%;
-      top: 138px;
+      top: 144px;
       transform: translate(-50%, -50%);
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       z-index: 6;
       border: 1.5px solid rgba(255, 224, 175, 0.32);
@@ -415,94 +396,50 @@
       align-items: center;
       justify-content: center;
       font-family: var(--font-brand);
-      font-size: 26px;
+      font-size: 27px;
       font-style: italic;
-      transition: transform 320ms ease, opacity 320ms ease;
+      transition: transform 340ms ease, opacity 340ms ease;
     }
 
-    .envelope-wrap:hover .wax-seal { transform: translate(-50%, -50%) scale(1.07); }
-
-    .envelope-wrap.opening .wax-seal { transform: translate(-50%, -50%) scale(1.22); opacity: 0; }
+    .envelope-wrap.opening .wax-seal { transform: translate(-50%, -50%) scale(1.24); opacity: 0; }
     .envelope-wrap.opening .env-flap { transform: rotateX(176deg); z-index: 1; }
-    .envelope-wrap.opening .env-card-peek { opacity: 1; transform: translateY(-122px) scale(1.04); box-shadow: 0 24px 58px rgba(2, 6, 12, 0.72); z-index: 6; }
-    .envelope-wrap.opening .env-address { opacity: 0.15; }
+    .envelope-wrap.opening .env-card-peek { opacity: 1; transform: translateY(-132px) scale(1.05); box-shadow: 0 28px 66px rgba(2, 6, 12, 0.72); z-index: 6; }
+    .envelope-wrap.opening .env-address { opacity: 0.12; }
 
-    .env-caption { text-align: center; max-width: 440px; }
-    .env-cap-guests { font-size: 15.5px; font-style: italic; color: rgba(242, 234, 216, 0.9); line-height: 1.4; }
-    .env-cap-prompt {
-      margin-top: 6px;
-      font-family: var(--font-plate);
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-    }
-
-    /* Quiet Onward Seasons Strip beneath Season I Envelope & inside Programme */
-    .onward-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px 16px;
-      padding: 11px 20px;
-      border-top: 1px solid rgba(214, 180, 108, 0.22);
-      border-bottom: 1px solid rgba(214, 180, 108, 0.22);
-      background: rgba(12, 19, 26, 0.56);
-      backdrop-filter: blur(4px);
-    }
-
-    .onward-lbl {
-      font-family: var(--font-plate);
-      font-size: 10.5px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(226, 206, 166, 0.68);
-    }
-
-    .onward-link {
-      appearance: none;
-      background: none;
-      border: none;
-      font-family: var(--font-book);
-      font-size: 15px;
-      font-style: italic;
-      color: #f4dfab;
-      border-bottom: 1px solid rgba(214, 180, 108, 0.44);
-      padding-bottom: 1px;
-      cursor: pointer;
-      transition: color 140ms, border-color 140ms;
-    }
-
-    .onward-link:hover { color: #ffffff; border-bottom-color: #ffffff; }
-    .onward-sep { color: rgba(214, 180, 108, 0.45); font-size: 12px; }
-
-    /* DARK CANDLELIT LINEN INVITATION PROGRAMME (SEASONS I, II, III) */
+    /* ENGRAVED CREAM PARCHMENT INVITATION PROGRAMME (SEASONS I, II, III) */
     .programme-outer {
       position: relative;
       z-index: 2;
       min-height: 100vh;
-      padding: 32px 24px 44px;
+      min-height: 100dvh;
+      padding: max(28px, env(safe-area-inset-top)) 24px max(42px, env(safe-area-inset-bottom));
       display: flex;
       justify-content: center;
       align-items: flex-start;
       opacity: 1;
-      transform: translateY(0);
-      transition: opacity 480ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(0) scale(1);
+      transition: opacity 540ms ease, transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .programme-outer.hidden { display: none; }
-    .programme-outer.pre-reveal { opacity: 0; transform: translateY(22px); pointer-events: none; }
+    .programme-outer.pre-reveal { opacity: 0; transform: translateY(24px) scale(0.985); pointer-events: none; }
 
     .dark-programme {
-      width: min(780px, 95vw);
-      background: rgba(14, 21, 28, 0.86);
-      border: 1px solid rgba(214, 180, 108, 0.38);
-      border-radius: 2px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 34px 86px rgba(3, 8, 14, 0.78);
-      padding: 30px 48px 34px;
-      color: #f4ecdc;
+      position: relative;
+      width: min(790px, 95vw);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 253, 246, 0.92) 0%, transparent 62%),
+        radial-gradient(ellipse at 50% 100%, rgba(214, 194, 154, 0.34) 0%, transparent 64%),
+        linear-gradient(180deg, #faf4e6 0%, #f3e9d3 52%, #ecdfc2 100%);
+      border: 1px solid #b38f4e;
+      border-radius: 3px;
+      box-shadow:
+        0 38px 94px rgba(3, 8, 14, 0.80),
+        inset 0 0 0 7px #f9f2e2,
+        inset 0 0 0 8px rgba(154, 122, 66, 0.44),
+        inset 0 0 42px rgba(138, 108, 56, 0.14);
+      padding: 34px 52px 38px;
+      color: #1c2834;
     }
 
     .inv-top-row {
@@ -514,33 +451,40 @@
       font-size: 11.5px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #d8b975;
+      color: #7d6131;
     }
 
     .inv-back {
       appearance: none;
       background: none;
       border: none;
-      color: #d8b975;
+      color: #7d6131;
       font-family: inherit;
       font-size: inherit;
       letter-spacing: inherit;
       text-transform: inherit;
-      border-bottom: 1px solid rgba(216, 185, 117, 0.45);
+      border-bottom: 1px solid rgba(125, 97, 49, 0.42);
       padding-bottom: 1px;
       cursor: pointer;
     }
 
-    .inv-back:hover { color: #fff; border-bottom-color: #fff; }
+    .inv-back:hover { color: #16232e; border-bottom-color: #16232e; }
 
-    /* Quiet Season Switcher Tabs along the top of the Invitation */
+    .desk-topbar .inv-back {
+      color: #e4c681;
+      border-bottom-color: rgba(228, 198, 129, 0.48);
+    }
+
+    .desk-topbar .inv-back:hover { color: #ffffff; border-bottom-color: #ffffff; }
+
+    /* Quiet Season Switcher Tabs along the top of the Parchment Invitation */
     .season-tabs {
       display: flex;
       justify-content: center;
-      gap: 24px;
-      margin-bottom: 18px;
+      gap: 26px;
+      margin-bottom: 20px;
       padding-bottom: 12px;
-      border-bottom: 1px solid rgba(214, 180, 108, 0.18);
+      border-bottom: 1px solid rgba(146, 118, 68, 0.28);
       flex-wrap: wrap;
     }
 
@@ -552,59 +496,76 @@
       font-size: 12px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(226, 214, 188, 0.56);
+      color: rgba(66, 54, 36, 0.56);
       padding-bottom: 3px;
       border-bottom: 1.5px solid transparent;
       cursor: pointer;
       transition: color 140ms, border-color 140ms;
     }
 
-    .stab:hover { color: rgba(246, 236, 214, 0.9); }
-    .stab.active { color: var(--gold-bright); border-bottom-color: var(--gold-bright); }
+    .stab:hover { color: #1a2733; }
+    .stab.active { color: #8c2328; border-bottom-color: #8c2328; }
 
     .inv-header {
       text-align: center;
-      padding-bottom: 18px;
-      border-bottom: 1px solid rgba(214, 180, 108, 0.28);
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(146, 118, 68, 0.34);
       margin-bottom: 4px;
     }
 
-    .inv-title { font-family: var(--font-brand); font-size: 40px; font-weight: 700; letter-spacing: -0.015em; color: #fbf5e7; line-height: 1.05; }
-    .inv-season-year { font-family: var(--font-plate); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-bright); margin-top: 7px; }
-    .inv-invite-line { font-size: 16.5px; font-style: italic; color: rgba(236, 226, 206, 0.8); margin-top: 6px; }
+    .inv-crest {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 36% 32%, #b53439 0%, #7d1a1f 62%, #4d0d11 100%);
+      border: 1px solid rgba(255, 224, 175, 0.35);
+      box-shadow: 0 3px 10px rgba(48, 18, 12, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-brand);
+      font-style: italic;
+      font-size: 17px;
+      color: #f4dca5;
+    }
+
+    .inv-title { font-family: var(--font-brand); font-size: 42px; font-weight: 700; letter-spacing: -0.015em; color: #16232e; line-height: 1.05; }
+    .inv-season-year { font-family: var(--font-plate); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #8a692f; margin-top: 8px; }
+    .inv-invite-line { font-size: 17px; font-style: italic; color: #463c2f; margin-top: 6px; }
 
     .inv-list { display: flex; flex-direction: column; }
 
     .inv-row {
       display: grid;
-      grid-template-columns: 82px 1fr auto;
+      grid-template-columns: 84px 1fr auto;
       align-items: center;
       gap: 20px;
-      padding: 16px 2px;
-      border-bottom: 1px solid rgba(214, 180, 108, 0.16);
+      padding: 16px 4px;
+      border-bottom: 1px solid rgba(146, 118, 68, 0.24);
     }
 
     .inv-row:last-child { border-bottom: none; }
-    .inv-row.locked { opacity: 0.58; }
+    .inv-row.locked { opacity: 0.56; }
 
     .house-sketch {
-      width: 78px;
-      height: 48px;
+      width: 80px;
+      height: 50px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: rgba(226, 198, 134, 0.86);
+      color: #54422a;
     }
 
-    .inv-row.locked .house-sketch { color: rgba(214, 198, 162, 0.58); }
+    .inv-row.locked .house-sketch { color: #7a6b54; }
     .house-sketch svg { width: 100%; height: 100%; display: block; }
 
     .inv-main { display: flex; flex-direction: column; gap: 3px; }
     .inv-venue-line { display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap; }
-    .inv-house { font-family: var(--font-display); font-size: 25px; font-weight: 500; color: #fbf5e7; line-height: 1.05; }
-    .inv-date-inline { font-size: 14.5px; font-style: italic; color: #dfc078; }
-    .inv-guests { font-size: 14.5px; font-style: italic; color: rgba(236, 228, 210, 0.84); }
-    .inv-meta-line { font-family: var(--font-plate); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(224, 206, 168, 0.72); margin-top: 2px; }
+    .inv-house { font-family: var(--font-display); font-size: 26px; font-weight: 600; color: #162430; line-height: 1.05; }
+    .inv-date-inline { font-size: 15px; font-style: italic; color: #8a6528; }
+    .inv-guests { font-size: 15px; font-style: italic; color: #39444e; }
+    .inv-meta-line { font-family: var(--font-plate); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #75644a; margin-top: 2px; }
 
     .inv-right { text-align: right; min-width: 164px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 
@@ -613,28 +574,28 @@
       background: none;
       border: none;
       font-family: var(--font-plate);
-      font-size: 13.5px;
+      font-size: 14px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #f4dfab;
-      border-bottom: 1.5px solid #d8b468;
+      color: #8c2328;
+      border-bottom: 1.5px solid rgba(140, 35, 40, 0.58);
       padding-bottom: 2px;
       cursor: pointer;
     }
 
-    .inv-attend:hover { color: #fff; border-bottom-color: #fff; }
-    .inv-target-sub { font-size: 13px; color: rgba(230, 216, 186, 0.8); }
-    .inv-target-sub.cleared { color: #9ee0b8; }
-    .inv-locked-txt { font-size: 13.5px; font-style: italic; color: rgba(222, 212, 190, 0.74); line-height: 1.3; }
+    .inv-attend:hover { color: #162430; border-bottom-color: #162430; }
+    .inv-target-sub { font-size: 13.5px; color: #5b4d3a; }
+    .inv-target-sub.cleared { color: #1e593d; font-weight: 600; }
+    .inv-locked-txt { font-size: 13.5px; font-style: italic; color: #5f5240; line-height: 1.3; }
 
     .season-footer-note {
       margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(214, 180, 108, 0.24);
+      padding-top: 18px;
+      border-top: 1px solid rgba(146, 118, 68, 0.32);
       text-align: center;
-      font-size: 14.5px;
+      font-size: 15px;
       font-style: italic;
-      color: rgba(232, 218, 188, 0.8);
+      color: #4f4333;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -649,13 +610,13 @@
       font-size: 12.5px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #f4dfab;
-      border-bottom: 1.5px solid #d8b468;
+      color: #8c2328;
+      border-bottom: 1.5px solid rgba(140, 35, 40, 0.52);
       padding-bottom: 2px;
       cursor: pointer;
     }
 
-    .season-onward-btn:hover { color: #ffffff; border-bottom-color: #ffffff; }
+    .season-onward-btn:hover { color: #162430; border-bottom-color: #162430; }
 
     @media (max-width: 680px) {
       .dark-programme { padding: 24px 20px 26px; }
@@ -1194,28 +1155,24 @@
       .btn-splash-primary, .btn-splash-secondary { padding: 13px 18px; font-size: 14.5px; }
       .splash-footer-link { margin-top: 16px; }
 
-      /* Season I Envelope & Dark Invitation Programme on iPhone */
+      /* Season I Envelope & Parchment Invitation Programme on iPhone */
       .season-screen {
         box-shadow:
           inset 0 0 0 5px #2b1b10,
           inset 0 0 0 6px rgba(214, 180, 108, 0.42);
         -webkit-overflow-scrolling: touch;
       }
-      .envelopes-desk { padding: max(18px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom)); gap: 16px; }
-      .desk-title { font-size: 30px; }
-      .desk-sub { font-size: 15.5px; }
-      .envelope-wrap { height: 208px; max-width: 332px; }
-      .env-flap { height: 124px; }
-      .wax-seal { top: 104px; width: 46px; height: 46px; font-size: 22px; }
-      .env-address { bottom: 16px; }
-      .env-address-main { font-size: 18px; }
-      .env-card-peek { top: 34px; height: 156px; }
-      .onward-strip { flex-direction: column; padding: 10px 16px; gap: 6px; }
-      .onward-sep { display: none; }
-      .onward-link { font-size: 14px; }
+      .envelopes-desk { padding: max(18px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom)); }
+      .envelope-wrap { height: 214px; max-width: 336px; }
+      .env-flap { height: 128px; }
+      .wax-seal { top: 108px; width: 48px; height: 48px; font-size: 23px; }
+      .env-address { bottom: 18px; }
+      .env-address-main { font-size: 18.5px; }
+      .env-card-peek { top: 34px; height: 162px; }
+      .env-card-peek-title { font-size: 22px; }
 
       .programme-outer { padding: max(16px, env(safe-area-inset-top)) 12px max(28px, env(safe-area-inset-bottom)); }
-      .dark-programme { padding: 20px 16px 24px; width: 100%; }
+      .dark-programme { padding: 22px 18px 26px; width: 100%; }
       .season-tabs { gap: 12px; margin-bottom: 14px; }
       .stab { font-size: 10.5px; letter-spacing: 0.13em; }
       .inv-title { font-size: 34px; }
@@ -1370,27 +1327,21 @@
     </div>
   </div>
 
-  <!-- SCREEN 2: SEASON I WAX-SEALED INVITATION & PROGRAMME -->
+  <!-- SCREEN 2: SEASON I WAX-SEALED INVITATION & PARCHMENT PROGRAMME -->
   <div id="season-screen" class="season-screen hidden">
-    <!-- Single Season I Sealed Envelope Splash -->
+    <!-- Pure Estate Background + Single Wax-Sealed Invitation Envelope -->
     <div id="envelopes-desk" class="envelopes-desk">
       <div class="desk-topbar">
         <button type="button" class="inv-back" onclick="returnToTitle()">&larr; Parlour</button>
-        <span>Season Points &middot; <span id="desk-points-total">0</span></span>
       </div>
 
       <div class="single-env-stage">
-        <div class="desk-header">
-          <div class="desk-kicker">Season I &middot; Autumn &amp; Winter, 1813</div>
-          <h2 class="desk-title">The Country Houses</h2>
-          <p class="desk-sub">Six evenings of whist across Hertfordshire, Bath, and Derbyshire.</p>
-        </div>
-
         <div class="envelope-wrap env-s1" id="env-wrap-1" onclick="openEnvelopeSeason(1)">
           <div class="env-back"></div>
           <div class="env-card-peek">
             <div class="env-card-peek-kicker">Season I &middot; 1813</div>
             <div class="env-card-peek-title">The Country Houses</div>
+            <div class="env-card-peek-sub">Six evenings of whist</div>
           </div>
           <div class="env-front-pocket"></div>
           <div class="env-address">
@@ -1400,22 +1351,10 @@
           <div class="env-flap"></div>
           <div class="wax-seal">D</div>
         </div>
-
-        <div class="env-caption">
-          <div class="env-cap-guests">Mr Darcy, Elizabeth Bennet, Mrs Bennet, Mr Wickham &amp; Lady Catherine</div>
-          <div class="env-cap-prompt">Break the seal to open your invitation</div>
-        </div>
-
-        <div class="onward-strip" aria-label="Forthcoming Seasons">
-          <span class="onward-lbl">Onward Seasons</span>
-          <button type="button" class="onward-link" onclick="openSeasonProgrammeDirectly(2)">Season II: The London Season &rarr;</button>
-          <span class="onward-sep">&middot;</span>
-          <button type="button" class="onward-link" onclick="openSeasonProgrammeDirectly(3)">Season III: The Royal Court &rarr;</button>
-        </div>
       </div>
     </div>
 
-    <!-- Dark Candlelit Linen Invitation Programme -->
+    <!-- Engraved Cream Parchment Invitation Programme -->
     <div id="programme-outer" class="programme-outer hidden">
       <div class="dark-programme">
         <div class="inv-top-row">
@@ -1430,6 +1369,7 @@
         </div>
 
         <div class="inv-header">
+          <div class="inv-crest" id="inv-crest">D</div>
           <h1 class="inv-title" id="inv-title">The Country Houses</h1>
           <div class="inv-season-year" id="inv-year">Season I &middot; Autumn &amp; Winter, 1813</div>
           <p class="inv-invite-line" id="inv-line">The honour of your company is requested at six evenings of Whist</p>
@@ -1806,12 +1746,9 @@
       clearScheduledTasks();
       clearSpeeches();
       openingEnvelopeLock = false;
-      const prog = loadSeasonProgress();
-      const totalPts = Object.values(prog).reduce((a, b) => a + b, 0);
-      document.getElementById('desk-points-total').textContent = String(totalPts);
 
       const env1 = document.getElementById('env-wrap-1');
-      if (env1) env1.classList.remove('opening');
+      if (env1) env1.classList.remove('opening', 'arrived');
       document.getElementById('title-screen').classList.add('hidden');
       document.getElementById('chapter-curtain').classList.add('hidden');
       document.getElementById('summary-modal').classList.add('hidden');
@@ -1819,6 +1756,12 @@
       document.getElementById('programme-outer').classList.add('hidden');
       document.getElementById('envelopes-desk').classList.remove('hidden', 'fade-out');
       document.getElementById('season-screen').classList.remove('hidden');
+
+      if (env1) {
+        void env1.offsetWidth;
+        scheduleTask(() => env1.classList.add('arrived'), 90);
+        scheduleTask(() => openEnvelopeSeason(1), 1350);
+      }
     }
 
     function openEnvelopeSeason(seasonNum) {
@@ -1826,7 +1769,7 @@
       openingEnvelopeLock = true;
       const wrap = document.getElementById('env-wrap-1');
       const desk = document.getElementById('envelopes-desk');
-      wrap.classList.add('opening');
+      wrap.classList.add('arrived', 'opening');
       scheduleTask(() => {
         desk.classList.add('fade-out');
         scheduleTask(() => {
@@ -1838,8 +1781,8 @@
           void progOuter.offsetWidth;
           progOuter.classList.remove('pre-reveal');
           openingEnvelopeLock = false;
-        }, 380);
-      }, 780);
+        }, 420);
+      }, 920);
     }
 
     function openSeasonProgrammeDirectly(seasonNum) {
@@ -1864,6 +1807,9 @@
       const prog = loadSeasonProgress();
       const totalPts = Object.values(prog).reduce((a, b) => a + b, 0);
       document.getElementById('season-points-total').textContent = String(totalPts);
+      const crestLetters = { 1: 'D', 2: 'L', 3: 'R' };
+      const crestEl = document.getElementById('inv-crest');
+      if (crestEl) crestEl.textContent = crestLetters[seasonNum] || 'D';
       document.getElementById('inv-title').textContent = s.title;
       document.getElementById('inv-year').textContent = s.year;
       document.getElementById('inv-line').textContent = s.line;

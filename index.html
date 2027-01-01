@@ -7,11 +7,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Mr Darcy's Whist</title>
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23122635'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23d6b46c' stroke-opacity='0.5' stroke-width='1.5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='34' fill='%23fbf5e7'%3EW%3C/text%3E%3Cpath d='M32 58.2 C31.5 57.7 25 53 25 48.8 C25 46.5 26.8 44.8 29 44.8 C30.3 44.8 31.3 45.5 32 46.4 C32.7 45.5 33.7 44.8 35 44.8 C37.2 44.8 39 46.5 39 48.8 C39 53 32.5 57.7 32 58.2 Z' fill='%23c93036'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --font-brand: "Playfair Display", "Baskerville", Georgia, serif;
       --font-display: "Cormorant Garamond", "Baskerville", Georgia, serif;
       --font-book: "EB Garamond", "Baskerville", Georgia, serif;
       --font-plate: "Bellefair", "EB Garamond", Georgia, serif;
@@ -69,10 +71,10 @@
       inset: 0;
       pointer-events: none;
       background: linear-gradient(96deg,
-        rgba(14, 11, 9, 0.88) 0%,
-        rgba(14, 11, 9, 0.72) 32%,
-        rgba(14, 11, 9, 0.22) 56%,
-        rgba(14, 11, 9, 0.05) 100%);
+        rgba(14, 11, 9, 0.92) 0%,
+        rgba(14, 11, 9, 0.76) 35%,
+        rgba(14, 11, 9, 0.20) 57%,
+        rgba(14, 11, 9, 0.04) 100%);
     }
 
     .title-screen.hidden { display: none; }
@@ -80,37 +82,72 @@
     .splash-menu {
       position: relative;
       z-index: 2;
-      width: min(370px, 86vw);
+      width: min(460px, 86vw);
       display: flex;
       flex-direction: column;
       align-items: flex-start;
     }
 
+    /* BESPOKE BRAND B WORDMARK: PLAYFAIR DISPLAY + ENGRAVED CRIMSON HEART "i" */
+    .i-heart {
+      position: relative;
+      display: inline-block;
+    }
+
+    .i-heart-pip {
+      position: absolute;
+      left: 51%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
+    }
+
+    .i-heart-pip svg { width: 100%; height: 100%; display: block; }
+
     .splash-wordmark {
-      font-family: var(--font-display);
-      font-size: clamp(46px, 5.8vw, 66px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 18px;
       font-weight: 400;
-      line-height: 0.96;
-      letter-spacing: 0.01em;
+    }
+
+    .wm-darcy {
+      font-family: var(--font-brand);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(27px, 2.7vw, 34px);
+      letter-spacing: 0.03em;
+      color: #e6c67c;
+      line-height: 1.05;
+      margin-bottom: -8px;
+      margin-left: 4px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+    }
+
+    .wm-whist {
+      font-family: var(--font-brand);
+      font-weight: 800;
+      font-size: clamp(84px, 8.8vw, 116px);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
       color: #fbf5e7;
-      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
-      margin-bottom: 10px;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.78);
+    }
+
+    .wm-whist .i-heart-pip {
+      top: 0.11em;
+      width: 0.22em;
+      height: 0.22em;
     }
 
     .splash-epigraph {
       font-size: 18px;
       font-style: italic;
       line-height: 1.42;
-      max-width: 350px;
+      max-width: 355px;
       color: rgba(242, 232, 210, 0.90);
-      margin-bottom: 24px;
-    }
-
-    .splash-rule {
-      height: 1px;
-      width: 240px;
-      background: linear-gradient(90deg, rgba(226, 194, 124, 0.65) 0%, transparent 100%);
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .splash-btn-stack { display: flex; flex-direction: column; gap: 12px; width: 256px; }
@@ -196,18 +233,18 @@
 
     .season-screen.hidden { display: none; }
 
-    /* THREE-ENVELOPE INVITATION DESK */
+    /* SINGLE SEASON I WAX-SEALED INVITATION SPLASH + QUIET ONWARD LINKS */
     .envelopes-desk {
       position: relative;
       z-index: 6;
       min-height: 100%;
       min-height: 100dvh;
-      padding: max(24px, env(safe-area-inset-top)) clamp(20px, 4vw, 52px) max(40px, env(safe-area-inset-bottom));
+      padding: max(24px, env(safe-area-inset-top)) clamp(20px, 4vw, 52px) max(38px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      gap: 24px;
+      gap: 22px;
       transition: opacity 420ms ease;
     }
 
@@ -215,7 +252,7 @@
     .envelopes-desk.fade-out { opacity: 0; pointer-events: none; }
 
     .desk-topbar {
-      width: min(1140px, 100%);
+      width: min(860px, 100%);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -227,49 +264,48 @@
       margin-bottom: auto;
     }
 
-    .envelopes-row {
+    .single-env-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
       margin-bottom: auto;
+      width: 100%;
     }
 
-    .desk-header { text-align: center; max-width: 640px; }
+    .desk-header { text-align: center; max-width: 560px; }
+
+    .desk-kicker {
+      font-family: var(--font-plate);
+      font-size: 11.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
 
     .desk-title {
-      font-family: var(--font-display);
-      font-size: clamp(36px, 4.6vw, 52px);
-      font-weight: 400;
+      font-family: var(--font-brand);
+      font-size: clamp(34px, 4.4vw, 48px);
+      font-weight: 700;
       color: #fbf5e7;
-      line-height: 1;
-      text-shadow: 0 4px 22px rgba(0,0,0,0.6);
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      text-shadow: 0 4px 22px rgba(0,0,0,0.62);
     }
 
     .desk-sub {
       font-size: 17.5px;
       font-style: italic;
-      color: rgba(242, 232, 210, 0.86);
+      color: rgba(242, 232, 210, 0.88);
       margin-top: 8px;
-    }
-
-    .envelopes-row {
-      width: min(1140px, 100%);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      align-items: start;
-    }
-
-    .env-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
     }
 
     .envelope-wrap {
       position: relative;
-      width: 100%;
-      max-width: 344px;
-      height: 222px;
-      perspective: 1100px;
+      width: min(440px, 88vw);
+      height: 274px;
+      perspective: 1200px;
       cursor: pointer;
       transition: transform 220ms ease;
     }
@@ -280,51 +316,28 @@
       position: absolute;
       inset: 0;
       border-radius: 3px;
-      box-shadow: 0 26px 64px rgba(3, 8, 14, 0.72);
+      box-shadow: 0 28px 68px rgba(3, 8, 14, 0.74);
     }
 
     /* Season I: Cream Country Rag-Paper */
     .env-s1 .env-back { background: linear-gradient(165deg, #efe5cf 0%, #ded0b1 100%); border: 1px solid #b8985c; }
     .env-s1 .env-front-pocket::before {
       background:
-        linear-gradient(31deg, #efe5cf 0%, #e7d9bc 49.5%, rgba(164, 134, 78, 0.38) 50%, transparent 50.5%),
-        linear-gradient(149deg, transparent 49.5%, rgba(164, 134, 78, 0.38) 50%, #e5d6b7 50.5%, #efe5cf 100%);
+        linear-gradient(to top right, transparent 49.6%, rgba(164, 134, 78, 0.34) 50%, transparent 50.4%),
+        linear-gradient(to top left, transparent 49.6%, rgba(164, 134, 78, 0.34) 50%, transparent 50.4%),
+        linear-gradient(180deg, #efe5cf 0%, #e6d7b9 100%);
     }
     .env-s1 .env-flap::before { background: linear-gradient(180deg, #f7f0e1 0%, #e6d8b9 100%); }
     .env-s1 .env-address-main { color: #1b2834; }
     .env-s1 .env-address-sub { color: #7a6134; }
     .env-s1 .wax-seal { background: radial-gradient(circle at 36% 32%, #b53439 0%, #7d1a1f 58%, #4d0d11 100%); color: #f3d79e; }
 
-    /* Season II: Midnight Mayfair Navy & Gold */
-    .env-s2 .env-back { background: linear-gradient(165deg, #1f3346 0%, #13212f 100%); border: 1px solid rgba(214, 180, 108, 0.56); }
-    .env-s2 .env-front-pocket::before {
-      background:
-        linear-gradient(31deg, #1c2f41 0%, #162635 49.5%, rgba(214, 180, 108, 0.32) 50%, transparent 50.5%),
-        linear-gradient(149deg, transparent 49.5%, rgba(214, 180, 108, 0.32) 50%, #152433 50.5%, #1c2f41 100%);
-    }
-    .env-s2 .env-flap::before { background: linear-gradient(180deg, #243b50 0%, #172838 100%); }
-    .env-s2 .env-address-main { color: #fbf5e7; }
-    .env-s2 .env-address-sub { color: #d8b975; }
-    .env-s2 .wax-seal { background: radial-gradient(circle at 36% 32%, #d9b56a 0%, #9b732e 58%, #5e4216 100%); color: #17222d; }
-
-    /* Season III: Royal Court Crimson & Gold */
-    .env-s3 .env-back { background: linear-gradient(165deg, #4b1d24 0%, #2d1015 100%); border: 1px solid rgba(226, 194, 124, 0.62); }
-    .env-s3 .env-front-pocket::before {
-      background:
-        linear-gradient(31deg, #461a21 0%, #371319 49.5%, rgba(226, 194, 124, 0.34) 50%, transparent 50.5%),
-        linear-gradient(149deg, transparent 49.5%, rgba(226, 194, 124, 0.34) 50%, #351218 50.5%, #461a21 100%);
-    }
-    .env-s3 .env-flap::before { background: linear-gradient(180deg, #57222a 0%, #3c151b 100%); }
-    .env-s3 .env-address-main { color: #fbf5e7; }
-    .env-s3 .env-address-sub { color: #e6c67c; }
-    .env-s3 .wax-seal { background: radial-gradient(circle at 36% 32%, #ebd08c 0%, #b3893b 58%, #6d4f1c 100%); color: #2b1014; }
-
     .env-card-peek {
       position: absolute;
-      left: 18px;
-      right: 18px;
-      top: 40px;
-      height: 168px;
+      left: 22px;
+      right: 22px;
+      top: 48px;
+      height: 196px;
       background: linear-gradient(180deg, #16212b 0%, #0f171f 100%);
       border: 1px solid #c9a155;
       border-radius: 2px;
@@ -332,8 +345,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding: 14px;
+      gap: 6px;
+      padding: 18px;
       text-align: center;
       opacity: 0;
       transform: translateY(0);
@@ -341,8 +354,8 @@
       z-index: 2;
     }
 
-    .env-card-peek-kicker { font-family: var(--font-plate); font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-bright); }
-    .env-card-peek-title { font-family: var(--font-display); font-size: 24px; color: #fbf5e7; }
+    .env-card-peek-kicker { font-family: var(--font-plate); font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-bright); }
+    .env-card-peek-title { font-family: var(--font-brand); font-size: 26px; font-weight: 700; color: #fbf5e7; }
 
     .env-front-pocket {
       position: absolute;
@@ -357,22 +370,22 @@
 
     .env-address {
       position: absolute;
-      bottom: 20px;
-      left: 12px;
-      right: 12px;
+      bottom: 24px;
+      left: 16px;
+      right: 16px;
       z-index: 4;
       text-align: center;
       pointer-events: none;
       transition: opacity 280ms ease;
     }
 
-    .env-address-main { font-family: var(--font-display); font-size: 20px; font-style: italic; line-height: 1.1; }
-    .env-address-sub { font-family: var(--font-plate); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 3px; }
+    .env-address-main { font-family: var(--font-brand); font-size: 22px; font-style: italic; line-height: 1.15; }
+    .env-address-sub { font-family: var(--font-plate); font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; margin-top: 5px; }
 
     .env-flap {
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 132px;
+      height: 162px;
       z-index: 5;
       transform-origin: top center;
       transition: transform 580ms cubic-bezier(0.32, 0.08, 0.22, 1);
@@ -390,19 +403,19 @@
     .wax-seal {
       position: absolute;
       left: 50%;
-      top: 112px;
+      top: 138px;
       transform: translate(-50%, -50%);
-      width: 48px;
-      height: 48px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       z-index: 6;
-      border: 1.5px solid rgba(255, 224, 175, 0.3);
-      box-shadow: 0 5px 16px rgba(6, 4, 4, 0.56), inset 0 2px 4px rgba(255, 230, 195, 0.26);
+      border: 1.5px solid rgba(255, 224, 175, 0.32);
+      box-shadow: 0 6px 18px rgba(6, 4, 4, 0.56), inset 0 2px 4px rgba(255, 230, 195, 0.26);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-display);
-      font-size: 23px;
+      font-family: var(--font-brand);
+      font-size: 26px;
       font-style: italic;
       transition: transform 320ms ease, opacity 320ms ease;
     }
@@ -411,25 +424,58 @@
 
     .envelope-wrap.opening .wax-seal { transform: translate(-50%, -50%) scale(1.22); opacity: 0; }
     .envelope-wrap.opening .env-flap { transform: rotateX(176deg); z-index: 1; }
-    .envelope-wrap.opening .env-card-peek { opacity: 1; transform: translateY(-110px) scale(1.04); box-shadow: 0 24px 58px rgba(2, 6, 12, 0.72); z-index: 6; }
+    .envelope-wrap.opening .env-card-peek { opacity: 1; transform: translateY(-122px) scale(1.04); box-shadow: 0 24px 58px rgba(2, 6, 12, 0.72); z-index: 6; }
     .envelope-wrap.opening .env-address { opacity: 0.15; }
 
-    .env-caption { text-align: center; max-width: 310px; }
-    .env-cap-guests { font-size: 14.5px; font-style: italic; color: rgba(242, 234, 216, 0.88); line-height: 1.35; }
-    .env-cap-status {
-      margin-top: 5px;
+    .env-caption { text-align: center; max-width: 440px; }
+    .env-cap-guests { font-size: 15.5px; font-style: italic; color: rgba(242, 234, 216, 0.9); line-height: 1.4; }
+    .env-cap-prompt {
+      margin-top: 6px;
       font-family: var(--font-plate);
       font-size: 11px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--gold-bright);
     }
-    .env-cap-status.preview { color: rgba(226, 212, 184, 0.68); }
 
-    @media (max-width: 960px) {
-      .envelopes-row { grid-template-columns: 1fr; max-width: 380px; }
-      .envelopes-desk { padding-top: 78px; justify-content: flex-start; }
+    /* Quiet Onward Seasons Strip beneath Season I Envelope & inside Programme */
+    .onward-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 16px;
+      padding: 11px 20px;
+      border-top: 1px solid rgba(214, 180, 108, 0.22);
+      border-bottom: 1px solid rgba(214, 180, 108, 0.22);
+      background: rgba(12, 19, 26, 0.56);
+      backdrop-filter: blur(4px);
     }
+
+    .onward-lbl {
+      font-family: var(--font-plate);
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(226, 206, 166, 0.68);
+    }
+
+    .onward-link {
+      appearance: none;
+      background: none;
+      border: none;
+      font-family: var(--font-book);
+      font-size: 15px;
+      font-style: italic;
+      color: #f4dfab;
+      border-bottom: 1px solid rgba(214, 180, 108, 0.44);
+      padding-bottom: 1px;
+      cursor: pointer;
+      transition: color 140ms, border-color 140ms;
+    }
+
+    .onward-link:hover { color: #ffffff; border-bottom-color: #ffffff; }
+    .onward-sep { color: rgba(214, 180, 108, 0.45); font-size: 12px; }
 
     /* DARK CANDLELIT LINEN INVITATION PROGRAMME (SEASONS I, II, III) */
     .programme-outer {
@@ -523,7 +569,7 @@
       margin-bottom: 4px;
     }
 
-    .inv-title { font-family: var(--font-display); font-size: 44px; font-weight: 400; color: #fbf5e7; line-height: 1; }
+    .inv-title { font-family: var(--font-brand); font-size: 40px; font-weight: 700; letter-spacing: -0.015em; color: #fbf5e7; line-height: 1.05; }
     .inv-season-year { font-family: var(--font-plate); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-bright); margin-top: 7px; }
     .inv-invite-line { font-size: 16.5px; font-style: italic; color: rgba(236, 226, 206, 0.8); margin-top: 6px; }
 
@@ -589,7 +635,27 @@
       font-size: 14.5px;
       font-style: italic;
       color: rgba(232, 218, 188, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
+
+    .season-onward-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      font-family: var(--font-plate);
+      font-size: 12.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #f4dfab;
+      border-bottom: 1.5px solid #d8b468;
+      padding-bottom: 2px;
+      cursor: pointer;
+    }
+
+    .season-onward-btn:hover { color: #ffffff; border-bottom-color: #ffffff; }
 
     @media (max-width: 680px) {
       .dark-programme { padding: 24px 20px 26px; }
@@ -658,7 +724,7 @@
     .cine-beat.shown { opacity: 1; transform: translateY(0); }
 
     .cine-kicker { font-family: var(--font-plate); font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-bright); }
-    .cine-title { font-family: var(--font-display); font-size: clamp(38px, 5.5vw, 56px); font-weight: 400; color: #fbf5e7; line-height: 1.05; margin-top: 6px; }
+    .cine-title { font-family: var(--font-brand); font-size: clamp(36px, 5vw, 52px); font-weight: 700; letter-spacing: -0.015em; color: #fbf5e7; line-height: 1.08; margin-top: 6px; }
     .cine-rule { width: 140px; height: 1px; background: linear-gradient(90deg, transparent, rgba(226, 194, 124, 0.65), transparent); margin: 4px auto 0; }
     .cine-line { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.56; color: rgba(244, 236, 218, 0.9); font-style: italic; }
 
@@ -730,8 +796,33 @@
     }
 
     .table-header { position: relative; z-index: 12; padding: 15px 24px 4px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
-    .brand-left { display: flex; align-items: baseline; gap: 11px; }
-    .brand-title { font-family: var(--font-display); font-size: 24px; font-weight: 400; color: #faf3e4; }
+    .brand-left { display: flex; align-items: baseline; gap: 12px; }
+    .brand-title {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      line-height: 1;
+    }
+    .mini-darcy {
+      font-family: var(--font-brand);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 16.5px;
+      color: #e6c67c;
+      letter-spacing: 0.01em;
+    }
+    .mini-whist {
+      font-family: var(--font-brand);
+      font-weight: 800;
+      font-size: 23px;
+      color: #fbf5e7;
+      letter-spacing: -0.02em;
+    }
+    .mini-whist .i-heart-pip {
+      top: 0.09em;
+      width: 0.25em;
+      height: 0.25em;
+    }
     .room-tag { font-family: var(--font-plate); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(230, 206, 152, 0.84); }
 
     .score-ribbon {
@@ -1031,7 +1122,8 @@
         flex-wrap: wrap;
         row-gap: 7px;
       }
-      .brand-title { font-size: 21px; }
+      .mini-darcy { font-size: 15px; }
+      .mini-whist { font-size: 21px; }
       .score-ribbon { order: 3; width: 100%; justify-content: center; padding: 5px 12px; font-size: 12.5px; }
       .whist-arena {
         grid-template-columns: 118px 1fr 118px;
@@ -1094,30 +1186,33 @@
         align-items: center;
         text-align: center;
       }
-      .splash-wordmark { font-size: 42px; margin-bottom: 8px; }
-      .splash-epigraph { font-size: 16.5px; margin-bottom: 18px; }
-      .splash-rule { width: 160px; margin-bottom: 20px; background: linear-gradient(90deg, transparent, rgba(226, 194, 124, 0.65), transparent); }
+      .splash-wordmark { align-items: center; margin-bottom: 12px; }
+      .wm-darcy { font-size: 22px; margin-bottom: -5px; margin-left: 0; }
+      .wm-whist { font-size: 66px; }
+      .splash-epigraph { font-size: 16px; margin-bottom: 20px; }
       .splash-btn-stack { width: 100%; gap: 10px; }
       .btn-splash-primary, .btn-splash-secondary { padding: 13px 18px; font-size: 14.5px; }
       .splash-footer-link { margin-top: 16px; }
 
-      /* Season Envelopes & Dark Invitation Programme on iPhone */
+      /* Season I Envelope & Dark Invitation Programme on iPhone */
       .season-screen {
         box-shadow:
           inset 0 0 0 5px #2b1b10,
           inset 0 0 0 6px rgba(214, 180, 108, 0.42);
         -webkit-overflow-scrolling: touch;
       }
-      .envelopes-desk { padding: max(18px, env(safe-area-inset-top)) 16px max(34px, env(safe-area-inset-bottom)); gap: 18px; }
-      .desk-title { font-size: 34px; }
+      .envelopes-desk { padding: max(18px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom)); gap: 16px; }
+      .desk-title { font-size: 30px; }
       .desk-sub { font-size: 15.5px; }
-      .envelopes-row { gap: 22px; }
-      .envelope-wrap { height: 186px; max-width: 316px; }
-      .env-flap { height: 110px; }
-      .wax-seal { top: 94px; width: 42px; height: 42px; font-size: 20px; }
-      .env-address { bottom: 14px; }
-      .env-address-main { font-size: 17.5px; }
-      .env-card-peek { top: 32px; height: 142px; }
+      .envelope-wrap { height: 208px; max-width: 332px; }
+      .env-flap { height: 124px; }
+      .wax-seal { top: 104px; width: 46px; height: 46px; font-size: 22px; }
+      .env-address { bottom: 16px; }
+      .env-address-main { font-size: 18px; }
+      .env-card-peek { top: 34px; height: 156px; }
+      .onward-strip { flex-direction: column; padding: 10px 16px; gap: 6px; }
+      .onward-sep { display: none; }
+      .onward-link { font-size: 14px; }
 
       .programme-outer { padding: max(16px, env(safe-area-inset-top)) 12px max(28px, env(safe-area-inset-bottom)); }
       .dark-programme { padding: 20px 16px 24px; width: 100%; }
@@ -1157,7 +1252,9 @@
           inset 0 0 68px rgba(4, 10, 16, 0.68);
       }
       .table-header { padding: max(10px, env(safe-area-inset-top)) 10px 4px; gap: 6px; }
-      .brand-title { font-size: 19px; }
+      .mini-darcy { font-size: 13.5px; }
+      .mini-whist { font-size: 18.5px; }
+      .brand-title { gap: 4px; }
       .header-actions { gap: 5px; }
       .hdr-btn { font-size: 12px; padding: 4px 8px; }
       .score-ribbon { gap: 8px; padding: 4px 10px; font-size: 11.5px; }
@@ -1257,9 +1354,11 @@
   <!-- SCREEN 1: SERENE OIL-PAINTED SPLASH SCREEN -->
   <div id="title-screen" class="title-screen">
     <div class="splash-menu">
-      <h1 class="splash-wordmark">Mr Darcy's Whist</h1>
+      <h1 class="splash-wordmark" aria-label="Mr Darcy's Whist">
+        <span class="wm-darcy">Mr Darcy's</span>
+        <span class="wm-whist">Wh<span class="i-heart">ı<span class="i-heart-pip"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.2 C11.4 20.6 3 14.3 3 8.2 C3 4.8 5.6 2.4 8.7 2.4 C10.4 2.4 11.5 3.3 12 4.3 C12.5 3.3 13.6 2.4 15.3 2.4 C18.4 2.4 21 4.8 21 8.2 C21 14.3 12.6 20.6 12 21.2 Z" fill="#c93036"/><path d="M8.7 3.8 C6.7 3.8 5.1 5.3 5.1 7.6 C5.1 8.4 5.3 9.1 5.6 9.8 C5.8 7.1 7.2 5.4 9.2 5.0 C9.8 4.9 10.3 4.9 10.8 5.1 C10.3 4.3 9.6 3.8 8.7 3.8 Z" fill="#ea6a6f" opacity="0.55"/></svg></span></span>st</span>
+      </h1>
       <p class="splash-epigraph">They pulled Mr Darcy away from Elizabeth for a hand of whist. Now he's all yours.</p>
-      <div class="splash-rule"></div>
 
       <div class="splash-btn-stack">
         <button type="button" class="btn-splash-primary" onclick="startQuickHand()">Play a Hand</button>
@@ -1271,85 +1370,47 @@
     </div>
   </div>
 
-  <!-- SCREEN 2: THREE WAX-SEALED SEASON INVITATIONS & PROGRAMME -->
+  <!-- SCREEN 2: SEASON I WAX-SEALED INVITATION & PROGRAMME -->
   <div id="season-screen" class="season-screen hidden">
-    <!-- Three Sealed Invitations Desk -->
+    <!-- Single Season I Sealed Envelope Splash -->
     <div id="envelopes-desk" class="envelopes-desk">
       <div class="desk-topbar">
         <button type="button" class="inv-back" onclick="returnToTitle()">&larr; Parlour</button>
         <span>Season Points &middot; <span id="desk-points-total">0</span></span>
       </div>
 
-      <div class="desk-header">
-        <h2 class="desk-title">The Grand Tour</h2>
-        <p class="desk-sub">Three invitations across Regency England. Break a seal to inspect the season.</p>
-      </div>
-
-      <div class="envelopes-row">
-        <!-- Envelope I: Country Houses -->
-        <div class="env-col">
-          <div class="envelope-wrap env-s1" id="env-wrap-1" onclick="openEnvelopeSeason(1)">
-            <div class="env-back"></div>
-            <div class="env-card-peek">
-              <div class="env-card-peek-kicker">Season I &middot; 1813</div>
-              <div class="env-card-peek-title">Country Houses</div>
-            </div>
-            <div class="env-front-pocket"></div>
-            <div class="env-address">
-              <div class="env-address-main">Season I: Country Houses</div>
-              <div class="env-address-sub">Autumn &amp; Winter &middot; 1813</div>
-            </div>
-            <div class="env-flap"></div>
-            <div class="wax-seal">D</div>
-          </div>
-          <div class="env-caption">
-            <div class="env-cap-guests">Mr Darcy, Elizabeth Bennet, Mrs Bennet, Mr Wickham &amp; Lady Catherine</div>
-            <div class="env-cap-status">Open Invitation &middot; 6 Evenings</div>
-          </div>
+      <div class="single-env-stage">
+        <div class="desk-header">
+          <div class="desk-kicker">Season I &middot; Autumn &amp; Winter, 1813</div>
+          <h2 class="desk-title">The Country Houses</h2>
+          <p class="desk-sub">Six evenings of whist across Hertfordshire, Bath, and Derbyshire.</p>
         </div>
 
-        <!-- Envelope II: The London Season -->
-        <div class="env-col">
-          <div class="envelope-wrap env-s2" id="env-wrap-2" onclick="openEnvelopeSeason(2)">
-            <div class="env-back"></div>
-            <div class="env-card-peek">
-              <div class="env-card-peek-kicker">Season II &middot; 1814</div>
-              <div class="env-card-peek-title">The London Season</div>
-            </div>
-            <div class="env-front-pocket"></div>
-            <div class="env-address">
-              <div class="env-address-main">Season II: The London Season</div>
-              <div class="env-address-sub">Mayfair &amp; St James's &middot; 1814</div>
-            </div>
-            <div class="env-flap"></div>
-            <div class="wax-seal">L</div>
+        <div class="envelope-wrap env-s1" id="env-wrap-1" onclick="openEnvelopeSeason(1)">
+          <div class="env-back"></div>
+          <div class="env-card-peek">
+            <div class="env-card-peek-kicker">Season I &middot; 1813</div>
+            <div class="env-card-peek-title">The Country Houses</div>
           </div>
-          <div class="env-caption">
-            <div class="env-cap-guests">Beau Brummell, Lord Byron, Duchess of Devonshire &amp; Lady Jersey</div>
-            <div class="env-cap-status preview">Preview Invitation &middot; 6 Evenings</div>
+          <div class="env-front-pocket"></div>
+          <div class="env-address">
+            <div class="env-address-main">Your Invitation to the Season</div>
+            <div class="env-address-sub">Autumn &amp; Winter &middot; 1813</div>
           </div>
+          <div class="env-flap"></div>
+          <div class="wax-seal">D</div>
         </div>
 
-        <!-- Envelope III: The Royal Court -->
-        <div class="env-col">
-          <div class="envelope-wrap env-s3" id="env-wrap-3" onclick="openEnvelopeSeason(3)">
-            <div class="env-back"></div>
-            <div class="env-card-peek">
-              <div class="env-card-peek-kicker">Season III &middot; 1814</div>
-              <div class="env-card-peek-title">The Royal Court</div>
-            </div>
-            <div class="env-front-pocket"></div>
-            <div class="env-address">
-              <div class="env-address-main">Season III: The Royal Court</div>
-              <div class="env-address-sub">Brighton &amp; Windsor &middot; 1814</div>
-            </div>
-            <div class="env-flap"></div>
-            <div class="wax-seal">R</div>
-          </div>
-          <div class="env-caption">
-            <div class="env-cap-guests">Duke of Wellington, The Prince Regent, Queen Charlotte &amp; Jane Austen</div>
-            <div class="env-cap-status preview">Preview Invitation &middot; 6 Evenings</div>
-          </div>
+        <div class="env-caption">
+          <div class="env-cap-guests">Mr Darcy, Elizabeth Bennet, Mrs Bennet, Mr Wickham &amp; Lady Catherine</div>
+          <div class="env-cap-prompt">Break the seal to open your invitation</div>
+        </div>
+
+        <div class="onward-strip" aria-label="Forthcoming Seasons">
+          <span class="onward-lbl">Onward Seasons</span>
+          <button type="button" class="onward-link" onclick="openSeasonProgrammeDirectly(2)">Season II: The London Season &rarr;</button>
+          <span class="onward-sep">&middot;</span>
+          <button type="button" class="onward-link" onclick="openSeasonProgrammeDirectly(3)">Season III: The Royal Court &rarr;</button>
         </div>
       </div>
     </div>
@@ -1358,7 +1419,7 @@
     <div id="programme-outer" class="programme-outer hidden">
       <div class="dark-programme">
         <div class="inv-top-row">
-          <button type="button" class="inv-back" onclick="openSeasonDesk()">&larr; Three Invitations</button>
+          <button type="button" class="inv-back" onclick="returnToTitle()">&larr; Parlour</button>
           <span>Season Points &middot; <span id="season-points-total">0</span></span>
         </div>
 
@@ -1408,7 +1469,10 @@
   <div class="room-stage">
     <header class="table-header">
       <div class="brand-left">
-        <div class="brand-title">Mr Darcy's Whist</div>
+        <div class="brand-title" aria-label="Mr Darcy's Whist">
+          <span class="mini-darcy">Mr Darcy's</span>
+          <span class="mini-whist">Wh<span class="i-heart">ı<span class="i-heart-pip"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.2 C11.4 20.6 3 14.3 3 8.2 C3 4.8 5.6 2.4 8.7 2.4 C10.4 2.4 11.5 3.3 12 4.3 C12.5 3.3 13.6 2.4 15.3 2.4 C18.4 2.4 21 4.8 21 8.2 C21 14.3 12.6 20.6 12 21.2 Z" fill="#c93036"/><path d="M8.7 3.8 C6.7 3.8 5.1 5.3 5.1 7.6 C5.1 8.4 5.3 9.1 5.6 9.8 C5.8 7.1 7.2 5.4 9.2 5.0 C9.8 4.9 10.3 4.9 10.8 5.1 C10.3 4.3 9.6 3.8 8.7 3.8 Z" fill="#ea6a6f" opacity="0.55"/></svg></span></span>st</span>
+        </div>
         <div class="room-tag" id="mode-room-tag">Netherfield Park</div>
       </div>
 
@@ -1746,7 +1810,8 @@
       const totalPts = Object.values(prog).reduce((a, b) => a + b, 0);
       document.getElementById('desk-points-total').textContent = String(totalPts);
 
-      [1, 2, 3].forEach(n => document.getElementById(`env-wrap-${n}`).classList.remove('opening'));
+      const env1 = document.getElementById('env-wrap-1');
+      if (env1) env1.classList.remove('opening');
       document.getElementById('title-screen').classList.add('hidden');
       document.getElementById('chapter-curtain').classList.add('hidden');
       document.getElementById('summary-modal').classList.add('hidden');
@@ -1759,14 +1824,14 @@
     function openEnvelopeSeason(seasonNum) {
       if (openingEnvelopeLock) return;
       openingEnvelopeLock = true;
-      const wrap = document.getElementById(`env-wrap-${seasonNum}`);
+      const wrap = document.getElementById('env-wrap-1');
       const desk = document.getElementById('envelopes-desk');
       wrap.classList.add('opening');
       scheduleTask(() => {
         desk.classList.add('fade-out');
         scheduleTask(() => {
           desk.classList.add('hidden');
-          showSeasonTab(seasonNum);
+          showSeasonTab(seasonNum || 1);
           const progOuter = document.getElementById('programme-outer');
           progOuter.classList.remove('hidden');
           progOuter.classList.add('pre-reveal');
@@ -1802,7 +1867,16 @@
       document.getElementById('inv-title').textContent = s.title;
       document.getElementById('inv-year').textContent = s.year;
       document.getElementById('inv-line').textContent = s.line;
-      document.getElementById('season-footer-note').textContent = s.footer;
+
+      let onwardHtml = '';
+      if (seasonNum === 1) {
+        onwardHtml = `<button type="button" class="season-onward-btn" onclick="showSeasonTab(2)">Onward: Preview Season II, The London Season &rarr;</button>`;
+      } else if (seasonNum === 2) {
+        onwardHtml = `<button type="button" class="season-onward-btn" onclick="showSeasonTab(3)">Onward: Preview Season III, The Royal Court &rarr;</button>`;
+      } else {
+        onwardHtml = `<button type="button" class="season-onward-btn" onclick="showSeasonTab(1)">&larr; Return to Season I, The Country Houses</button>`;
+      }
+      document.getElementById('season-footer-note').innerHTML = `<span>${s.footer}</span>${onwardHtml}`;
 
       const list = document.getElementById('invitation-list');
       list.innerHTML = s.houses.map((h, idx) => {

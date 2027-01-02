@@ -368,12 +368,46 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
       font-family: var(--font-plate);
       font-size: 11.5px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: #e4c681;
     }
+    .folio-top-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .company-pill-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(14, 22, 30, 0.56);
+      border: 1px solid rgba(214, 180, 108, 0.34);
+    }
+    .company-opt {
+      appearance: none;
+      background: none;
+      border: none;
+      font-family: var(--font-plate);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(235, 222, 194, 0.54);
+      cursor: pointer;
+      padding: 2px 3px;
+      border-bottom: 1px solid transparent;
+      transition: color 140ms, border-color 140ms;
+    }
+    .company-opt:hover { color: #f6ead0; }
+    .company-opt.active { color: #ebd08c; border-bottom-color: #ebd08c; }
+    .company-sep { color: rgba(214, 180, 108, 0.35); font-size: 10px; }
 
     .inv-back {
       appearance: none;
@@ -1091,7 +1125,7 @@
     .ai-card-back:first-child { margin-left: 0; }
 
     .speech-slip {
-      position: absolute; top: calc(100% + 2px); z-index: 18; width: max-content; max-width: 235px;
+      position: absolute; top: calc(100% + 2px); z-index: 18; width: max-content; max-width: 245px;
       padding: 6px 12px; background: linear-gradient(180deg, #faf5e8 0%, #efe4cd 100%);
       border: 1px solid #c69f54; border-radius: 3px; font-size: 14px; font-style: italic; color: #192938;
       line-height: 1.3; box-shadow: 0 8px 20px rgba(4, 12, 20, 0.44);
@@ -1103,6 +1137,146 @@
     .seat-north .speech-slip.visible { transform: translate(-50%, 0); }
     .seat-west  .speech-slip { left: 6px; text-align: left; }
     .seat-east  .speech-slip { right: 6px; text-align: right; }
+
+    /* =========================================================================
+       PARLOUR COMPANY: CLICKABLE PORTRAITS, MOOD WHISPER & CALLING CARD POPOVER
+    ========================================================================= */
+    .portrait-vignette-wrap.speakable { cursor: pointer; }
+    .portrait-vignette-wrap.speakable .portrait-vignette {
+      transition: transform 200ms ease, filter 200ms ease, box-shadow 200ms ease;
+    }
+    .portrait-vignette-wrap.speakable:hover .portrait-vignette {
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 12px rgba(235, 204, 134, 0.62));
+    }
+    .portrait-vignette-wrap.speakable.pulse-hint .portrait-vignette {
+      animation: speakPulse 1.3s ease-in-out 2;
+    }
+    @keyframes speakPulse {
+      0%, 100% { filter: drop-shadow(0 0 0 rgba(235, 204, 134, 0)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 14px rgba(235, 204, 134, 0.85)); transform: scale(1.06); }
+    }
+    .speak-hover-cue {
+      position: absolute;
+      bottom: -8px; left: 50%; transform: translateX(-50%);
+      padding: 1px 7px; border-radius: 999px;
+      background: rgba(18, 28, 38, 0.9);
+      border: 1px solid rgba(226, 194, 124, 0.58);
+      font-family: var(--font-plate); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #f4dfaa; white-space: nowrap; opacity: 0; pointer-events: none;
+      transition: opacity 180ms ease;
+    }
+    .portrait-vignette-wrap.speakable:hover .speak-hover-cue { opacity: 1; }
+
+    .mood-whisper {
+      font-family: var(--font-book);
+      font-size: 12px;
+      font-style: italic;
+      color: #ebd08c;
+      letter-spacing: 0.02em;
+      min-height: 0;
+      display: none;
+    }
+    .mood-whisper.visible { display: block; margin-top: 1px; }
+    .mood-whisper.tone-overbid { color: #f0b29e; }
+    .mood-whisper.tone-disarmed { color: #e9d292; }
+    .mood-whisper.tone-sharp { color: #b8cedc; }
+
+    .remarks-pill {
+      appearance: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-left: 6px; padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(20, 32, 42, 0.72);
+      border: 1px solid rgba(214, 180, 108, 0.38);
+      color: #ebd08c;
+      font-family: var(--font-plate); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      cursor: pointer; transition: border-color 140ms, background 140ms;
+    }
+    .remarks-pill:hover { border-color: rgba(235, 204, 134, 0.75); background: rgba(30, 46, 58, 0.85); }
+    .remarks-pill.spent { opacity: 0.45; cursor: default; }
+    .remarks-pill.hidden { display: none; }
+    .remark-pips { display: inline-flex; gap: 3px; }
+    .remark-pip { width: 6px; height: 6px; border-radius: 50%; background: #dfc078; box-shadow: 0 0 5px rgba(223, 192, 120, 0.55); }
+    .remark-pip.used { background: rgba(223, 192, 120, 0.22); box-shadow: none; }
+
+    .player-whisper {
+      position: fixed;
+      bottom: 188px; left: 50%; transform: translateX(-50%) translateY(6px);
+      z-index: 32;
+      max-width: min(460px, 88vw);
+      padding: 7px 16px;
+      background: rgba(16, 26, 36, 0.94);
+      border: 1px solid rgba(214, 180, 108, 0.55);
+      border-radius: 3px;
+      color: #f6ecda;
+      font-family: var(--font-book); font-size: 14.5px; font-style: italic;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+      opacity: 0; pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+    .player-whisper.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .remark-sheet {
+      width: min(440px, 92vw);
+      padding: 24px 26px 20px;
+      text-align: center;
+    }
+    .remark-regard {
+      font-family: var(--font-book);
+      font-size: 14px;
+      font-style: italic;
+      color: #8c6a2c;
+      margin-top: 2px;
+      margin-bottom: 12px;
+    }
+    .remark-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: left;
+      margin: 12px 0 14px;
+    }
+    .remark-btn {
+      appearance: none;
+      width: 100%;
+      padding: 11px 14px;
+      background: rgba(255, 252, 245, 0.72);
+      border: 1px solid rgba(154, 126, 74, 0.42);
+      border-radius: 3px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 150ms, background 150ms, transform 140ms;
+    }
+    .remark-btn:hover {
+      background: #fffdf8;
+      border-color: #9b292e;
+      transform: translateY(-1px);
+    }
+    .remark-tone {
+      font-family: var(--font-plate);
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8b2227;
+    }
+    .remark-quote {
+      font-family: var(--font-book);
+      font-size: 15.5px;
+      font-style: italic;
+      color: #1a242e;
+      line-height: 1.32;
+    }
+    .remark-foot-note {
+      font-size: 12.5px;
+      font-style: italic;
+      color: #77664c;
+      margin-bottom: 8px;
+    }
 
     .trick-center { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; gap: 7px; }
     .story-objective-bar { padding: 5px 15px; background: rgba(14, 24, 34, 0.72); border: 1px solid rgba(226, 194, 124, 0.45); border-radius: 3px; font-size: 13.5px; color: #f4ead4; text-align: center; max-width: min(460px, 84vw); }
@@ -1513,6 +1687,9 @@
       .right-ledger { padding: 20px 16px 22px; }
       .ledger-tabs { flex-wrap: wrap; gap: 8px 10px; }
       .ledger-title { font-size: 26px; }
+      .remarks-pill { padding: 2px 7px; font-size: 9px; letter-spacing: 0.1em; margin-left: 2px; }
+      .south-counter-bar { padding-right: 54px; }
+      .player-whisper { bottom: 162px; font-size: 13.5px; }
       .hw-row { grid-template-columns: 54px 1fr auto; padding: 11px 4px 10px 16px; }
       .hw-name { font-size: 21px; }
       .hw-date { font-size: 12.5px; }
@@ -1609,7 +1786,14 @@
     <div id="programme-outer" class="programme-outer hidden">
       <div class="folio-topbar">
         <button type="button" class="inv-back" onclick="returnToTitle()">&larr; Parlour</button>
-        <span>Season Points &middot; <span id="season-points-total">0</span></span>
+        <div class="folio-top-right">
+          <div class="company-pill-toggle" role="group" aria-label="Table Conversation Mode">
+            <button type="button" class="company-opt active" id="folio-mode-company" onclick="setTableMode('company')">With Company</button>
+            <span class="company-sep">&middot;</span>
+            <button type="button" class="company-opt" id="folio-mode-pure" onclick="setTableMode('pure')">Pure Cards</button>
+          </div>
+          <span>Season Points &middot; <span id="season-points-total">0</span></span>
+        </div>
       </div>
 
       <section class="folio-spread" aria-label="The Season Invitation Folio">
@@ -1732,6 +1916,7 @@
       <div class="header-actions">
         <button type="button" class="hdr-btn" id="btn-scorecard" onclick="openLiveScorecard()">Scorecard</button>
         <button type="button" class="hdr-btn" id="btn-hint" onclick="showWhistHint()">Hint</button>
+        <button type="button" class="hdr-btn" id="btn-company-toggle" onclick="toggleTableMode()">Company</button>
         <button type="button" class="hdr-btn" id="btn-ambience" onclick="toggleAmbience()">Ambience</button>
         <button type="button" class="hdr-btn" onclick="openRulesModal()">Rules</button>
         <button type="button" class="hdr-btn" id="btn-exit-table" onclick="exitTable()">Parlour</button>
@@ -1741,9 +1926,10 @@
     <main class="whist-arena">
       <section class="seat seat-north">
         <div class="portrait-ensemble" id="ensemble-north">
-          <div class="portrait-vignette-wrap">
+          <div class="portrait-vignette-wrap" id="wrap-north" onclick="openRemarkModal('north')">
             <div class="portrait-vignette"><img id="img-north" alt="North" /></div>
             <span class="dealer-seal hidden" id="dealer-north" title="Dealer">D</span>
+            <span class="speak-hover-cue">A Word</span>
           </div>
           <div class="seat-placard">
             <div class="seat-name-row">
@@ -1751,6 +1937,7 @@
               <span class="char-pts" id="pts-north">0 pts</span>
             </div>
             <div class="counters-tray" id="tray-north"></div>
+            <div class="mood-whisper" id="mood-north"></div>
             <div class="ai-fan" id="fan-north"></div>
           </div>
           <div class="speech-slip" id="speech-north"></div>
@@ -1759,9 +1946,10 @@
 
       <section class="seat seat-west">
         <div class="portrait-ensemble" id="ensemble-west">
-          <div class="portrait-vignette-wrap">
+          <div class="portrait-vignette-wrap" id="wrap-west" onclick="openRemarkModal('west')">
             <div class="portrait-vignette"><img id="img-west" alt="West" /></div>
             <span class="dealer-seal hidden" id="dealer-west" title="Dealer">D</span>
+            <span class="speak-hover-cue">A Word</span>
           </div>
           <div class="seat-placard">
             <div class="seat-name-row">
@@ -1769,6 +1957,7 @@
               <span class="char-pts" id="pts-west">0 pts</span>
             </div>
             <div class="counters-tray" id="tray-west"></div>
+            <div class="mood-whisper" id="mood-west"></div>
             <div class="ai-fan" id="fan-west"></div>
           </div>
           <div class="speech-slip" id="speech-west"></div>
@@ -1798,9 +1987,10 @@
 
       <section class="seat seat-east">
         <div class="portrait-ensemble" id="ensemble-east">
-          <div class="portrait-vignette-wrap">
+          <div class="portrait-vignette-wrap" id="wrap-east" onclick="openRemarkModal('east')">
             <div class="portrait-vignette"><img id="img-east" alt="East" /></div>
             <span class="dealer-seal hidden" id="dealer-east" title="Dealer">D</span>
+            <span class="speak-hover-cue">A Word</span>
           </div>
           <div class="seat-placard">
             <div class="seat-name-row">
@@ -1808,6 +1998,7 @@
               <span class="char-pts" id="pts-east">0 pts</span>
             </div>
             <div class="counters-tray" id="tray-east"></div>
+            <div class="mood-whisper" id="mood-east"></div>
             <div class="ai-fan" id="fan-east"></div>
           </div>
           <div class="speech-slip" id="speech-east"></div>
@@ -1830,10 +2021,31 @@
             <span class="south-you-lbl">You</span>
             <span class="south-dealer-tag hidden" id="dealer-south">Dealer</span>
             <div class="counters-tray" id="tray-south"></div>
+            <button type="button" class="remarks-pill hidden" id="remarks-pill" onclick="nudgeSpeakablePortraits()">
+              <span class="remark-pips" id="remark-pips"></span>
+              <span id="remarks-pill-txt">2 Remarks</span>
+            </button>
           </div>
         </div>
       </section>
     </main>
+  </div>
+
+  <div class="player-whisper" id="player-whisper"></div>
+
+  <!-- CALLING CARD REMARK POPOVER (A WORD ACROSS THE TABLE) -->
+  <div id="remark-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeRemarkModal()">
+    <div class="quiet-sheet remark-sheet">
+      <div class="sheet-portrait"><img id="remark-img" alt="" /></div>
+      <div class="sheet-kicker" id="remark-kicker">A Word Across the Table</div>
+      <h2 class="sheet-title" id="remark-name">Mr Darcy</h2>
+      <div class="remark-regard" id="remark-regard">Guarded</div>
+      <div class="remark-choices" id="remark-choices"></div>
+      <div class="remark-foot-note" id="remark-foot-note">2 remarks remaining this evening.</div>
+      <div class="quiet-link-row" style="margin-top:4px;">
+        <button type="button" class="quiet-link" onclick="closeRemarkModal()">Keep Silent</button>
+      </div>
+    </div>
   </div>
 
   <!-- COACH HINT BAR -->
@@ -2005,7 +2217,10 @@
       scotlandOwned: false,
       tourOwned: false,
       unlockAll: false,
+      tableMode: 'company',  // 'company' | 'pure'
       bestScores: {},        // houseId -> best score
+      regard: {},            // charId -> integer (-2..4)
+      visitedHouses: [],     // list of houseIds attended
       dailyPlayedScore: null,
       dailyAssisted: false
     };
@@ -2013,9 +2228,13 @@
     function loadAppState() {
       try {
         const raw = JSON.parse(localStorage.getItem('darcyAppV1') || '{}');
-        return Object.assign({}, DEFAULT_APP_STATE, raw, { bestScores: Object.assign({}, raw.bestScores || {}) });
+        return Object.assign({}, DEFAULT_APP_STATE, raw, {
+          bestScores: Object.assign({}, raw.bestScores || {}),
+          regard: Object.assign({}, raw.regard || {}),
+          visitedHouses: Array.isArray(raw.visitedHouses) ? raw.visitedHouses.slice() : []
+        });
       } catch (e) {
-        return Object.assign({}, DEFAULT_APP_STATE, { bestScores: {} });
+        return Object.assign({}, DEFAULT_APP_STATE, { bestScores: {}, regard: {}, visitedHouses: [] });
       }
     }
 
@@ -2074,10 +2293,30 @@
     }
 
     function resetAppState() {
-      appState = Object.assign({}, DEFAULT_APP_STATE, { bestScores: {} });
+      appState = Object.assign({}, DEFAULT_APP_STATE, { bestScores: {}, regard: {}, visitedHouses: [] });
       saveAppState();
       if (!document.getElementById('season-screen').classList.contains('hidden')) renderSeasonFolio(false);
       showToast('Progress and entitlements reset to Free');
+    }
+
+    function setTableMode(mode) {
+      appState.tableMode = (mode === 'pure') ? 'pure' : 'company';
+      saveAppState();
+      if (appState.tableMode === 'pure') closeRemarkModal();
+      renderTable();
+      showToast(appState.tableMode === 'company' ? 'With Company: table talk & relationships on' : 'Pure Cards: quiet whist table');
+    }
+
+    function toggleTableMode() {
+      if (match.mode === 'daily') {
+        showToast('The Daily Table is always Pure Cards for fair scoring');
+        return;
+      }
+      setTableMode(appState.tableMode === 'company' ? 'pure' : 'company');
+    }
+
+    function isCompanyActive() {
+      return appState.tableMode === 'company' && (match.mode === 'season' || match.mode === 'quick');
     }
 
     function syncEntitlementUI() {
@@ -2085,6 +2324,13 @@
       if (appState.tier === 'club') tag.textContent = 'The Club · Member #00427';
       else if (appState.tier === 'full') tag.textContent = 'Full Edition · English Season';
       else tag.textContent = 'Free Edition';
+
+      const fc = document.getElementById('folio-mode-company');
+      const fp = document.getElementById('folio-mode-pure');
+      if (fc) fc.classList.toggle('active', appState.tableMode === 'company');
+      if (fp) fp.classList.toggle('active', appState.tableMode === 'pure');
+      const tb = document.getElementById('btn-company-toggle');
+      if (tb) tb.textContent = appState.tableMode === 'company' ? 'Company' : 'Pure Cards';
 
       ['free', 'full', 'club'].forEach(t => {
         const el = document.getElementById(`dev-tier-${t}`);
@@ -2968,6 +3214,11 @@
       hintedCardId: null,
       usedHintInDaily: false,
       remarksThisHand: 0,
+      remarksLeft: 2,
+      seatMood: { north: null, west: null, east: null },
+      spokeThisHand: { north: false, west: false, east: false },
+      remarkModalOpen: false,
+      remarkTargetSeat: null,
       cSchedule: [],
       cRoundIdx: 0,
       cHistory: [],
@@ -3034,7 +3285,355 @@
       return win;
     }
 
-    function estimateContractBid(hand, trumpSuit, style, aiSkill) {
+    /* =========================================================================
+       PARLOUR COMPANY: LIVING RELATIONSHIPS & "A WORD ACROSS THE TABLE"
+    ========================================================================= */
+    const REGARD_LABELS = {
+      darcy:      ['Cool & guarded', 'Guarded', 'Quietly intrigued', 'Warming', 'Unmistakably fond'],
+      elizabeth:  ['Sceptical', 'Observant', 'Amused', 'Kindred spirit', 'Delighted ally'],
+      wickham:    ['Wary', 'Smooth & charming', 'Flattered', 'Eager to impress', 'Thoroughly charmed'],
+      mrs_bennet: ['Flustered', 'Cordial', 'Delighted', 'Most enthusiastic', 'Quite overcome'],
+      bingley:    ['Shy', 'Warm & cheerful', 'In high spirits', 'Thoroughly delighted', 'Devoted company'],
+      jane:       ['Reserved', 'Gracious', 'Warm', 'Genuinely fond', 'Dearest company'],
+      catherine:  ['Disapproving', 'Imperious', 'Grudgingly tolerant', 'Mildly impressed', 'Rare approval'],
+      collins:    ['Awkward', 'Deferential', 'Excessively civil', 'Deeply honoured', 'Overwhelmed'],
+      caroline:   ['Icy', 'Coolly polite', 'Sharp-eyed', 'Rivalrous', 'Grudging respect']
+    };
+
+    function getRegardLabel(charId) {
+      const score = appState.regard[charId] || 0;
+      const idx = Math.max(0, Math.min(4, score + 1));
+      const arr = REGARD_LABELS[charId] || ['Cool', 'Polite', 'Cordial', 'Warm', 'Fond'];
+      return arr[idx];
+    }
+
+    const REMARK_CATALOG = {
+      darcy: [
+        {
+          tone: 'Flirt & Tease',
+          line: 'You swore you would not touch a card tonight, Mr Darcy.',
+          reply: 'You have an unsettling memory for passing remarks.',
+          effect: 'disarmed', moodLabel: 'Disarmed', regardDelta: 1
+        },
+        {
+          tone: 'Quiet Respect',
+          line: 'A fine silence across the cloth, Mr Darcy. Few tables allow one to think.',
+          reply: 'At last, someone who understands how whist ought to be played.',
+          effect: 'disarmed', moodLabel: 'Warming', regardDelta: 1
+        },
+        {
+          tone: 'Flatter',
+          line: 'Everyone says no one in Derbyshire plays a steadier hand.',
+          reply: 'Flattery rarely improves the cards, I assure you.',
+          effect: 'sharp', moodLabel: 'Guarded', regardDelta: -1
+        }
+      ],
+      elizabeth: [
+        {
+          tone: 'Playful Tease',
+          line: 'I suspect you are counting every Spade before we even call, Miss Bennet.',
+          reply: 'And I suspect you mean to distract me from doing so.',
+          effect: 'disarmed', moodLabel: 'Amused', regardDelta: 1
+        },
+        {
+          tone: 'Share a Glance',
+          line: 'A remarkably solemn company tonight, is it not?',
+          reply: 'Keep a straight face, or we shall both be scolded before the trump is turned.',
+          effect: 'disarmed', moodLabel: 'Kindred', regardDelta: 1
+        },
+        {
+          tone: 'Flatter',
+          line: 'Surely nobody at this table can match your judgement tonight.',
+          reply: 'A charming speech. It will not buy you a single cheap trick.',
+          effect: 'sharp', moodLabel: 'Watchful', regardDelta: 0
+        }
+      ],
+      wickham: [
+        {
+          tone: 'Flatter (Bait)',
+          line: 'A hand like yours surely deserves one more trick, Mr Wickham?',
+          reply: 'Since you put it so persuasively, I shall not be timid.',
+          effect: 'overbid', moodLabel: 'Flattered · Overplays', regardDelta: 1
+        },
+        {
+          tone: 'Mention Darcy',
+          line: 'Mr Darcy spoke quite warmly of your whist at Meryton.',
+          reply: 'Did he indeed? Then let us make this hand one he will remember.',
+          effect: 'overbid', moodLabel: 'Provoked · Overplays', regardDelta: -1
+        },
+        {
+          tone: 'Easy Charm',
+          line: 'Fortune seems unusually fond of your chair tonight.',
+          reply: 'Fortune knows where she is best appreciated.',
+          effect: 'disarmed', moodLabel: 'Charmed', regardDelta: 1
+        }
+      ],
+      mrs_bennet: [
+        {
+          tone: 'Flatter (Bait)',
+          line: 'With your run of Hearts, Mrs Bennet, surely you will call one higher?',
+          reply: 'Oh, you are too discerning! Yes, I shall be bold!',
+          effect: 'overbid', moodLabel: 'Flattered · Overplays', regardDelta: 1
+        },
+        {
+          tone: 'Playful Warning',
+          line: 'Do mind your neighbour does not ruff your finest trumps, Mrs Bennet.',
+          reply: 'Goodness gracious, my poor nerves! Whatever shall I bid now?',
+          effect: 'disarmed', moodLabel: 'Flustered', regardDelta: 0
+        },
+        {
+          tone: 'Warm Compliment',
+          line: 'Your drawing room makes every rubber twice as pleasant.',
+          reply: 'How very civil! Jane, do hear how politely our guest speaks.',
+          effect: 'disarmed', moodLabel: 'Delighted', regardDelta: 1
+        }
+      ],
+      bingley: [
+        {
+          tone: 'Encourage (Bait)',
+          line: 'You look positively full of Aces tonight, Mr Bingley!',
+          reply: 'By Jove, I do feel lucky! Perhaps I ought to venture another.',
+          effect: 'overbid', moodLabel: 'Emboldened', regardDelta: 1
+        },
+        {
+          tone: 'Tease',
+          line: 'Careful, Mr Bingley, or Miss Bennet will take every trick right under your nose.',
+          reply: 'Ha! She is more than welcome to them, truth be told.',
+          effect: 'disarmed', moodLabel: 'Distracted', regardDelta: 1
+        },
+        {
+          tone: 'Cordial Toast',
+          line: 'There is no livelier partner in Hertfordshire.',
+          reply: 'You are far too generous! Let us have a capital hand.',
+          effect: 'disarmed', moodLabel: 'In high spirits', regardDelta: 1
+        }
+      ],
+      jane: [
+        {
+          tone: 'Gentle Tease',
+          line: 'You always sound modest, Miss Bennet, right before sweeping the trick.',
+          reply: 'Oh, I never mean to deceive anyone at cards, truly.',
+          effect: 'disarmed', moodLabel: 'Blushing', regardDelta: 1
+        },
+        {
+          tone: 'Kindness',
+          line: 'It is a genuine relief to sit opposite such gracious play.',
+          reply: 'How kind of you to say so. I do hope the evening treats you well.',
+          effect: 'disarmed', moodLabel: 'Warming', regardDelta: 1
+        },
+        {
+          tone: 'Challenge',
+          line: 'No mercy on trumps tonight, Miss Bennet.',
+          reply: 'Then I shall endeavour to play a little less timidly.',
+          effect: 'overbid', moodLabel: 'Determined', regardDelta: 0
+        }
+      ],
+      catherine: [
+        {
+          tone: 'Flatter (Bait)',
+          line: 'Nobody commands a trump suit with quite your authority, Lady Catherine.',
+          reply: 'Naturally. One expects nothing less at Rosings, and I shall bid accordingly.',
+          effect: 'overbid', moodLabel: 'Flattered · Overplays', regardDelta: 1
+        },
+        {
+          tone: 'Mention Darcy',
+          line: 'Mr Darcy tells me you seldom miss a single trick.',
+          reply: 'Darcy speaks with sense for once. Watch closely.',
+          effect: 'overbid', moodLabel: 'Imperious · Overplays', regardDelta: 1
+        },
+        {
+          tone: 'Dry Wit',
+          line: 'Even Rosings must bow to a stubborn pack of cards occasionally.',
+          reply: 'Such impertinence is most irregular. I shall pay closer attention.',
+          effect: 'sharp', moodLabel: 'Displeased · Sharp', regardDelta: -1
+        }
+      ],
+      collins: [
+        {
+          tone: 'Flatter (Bait)',
+          line: 'A man of your station must surely call with confidence, Mr Collins.',
+          reply: 'You honour me excessively! I shall indeed venture one trick further.',
+          effect: 'overbid', moodLabel: 'Puffed up · Overplays', regardDelta: 1
+        },
+        {
+          tone: 'Mention Lady Catherine',
+          line: 'Lady Catherine is watching every single card you lay down, Mr Collins.',
+          reply: 'Dear me! I must not disappoint her Ladyship for all the world!',
+          effect: 'disarmed', moodLabel: 'Rattled', regardDelta: 0
+        },
+        {
+          tone: 'Polite Nod',
+          line: 'Most attentive bidding, Mr Collins.',
+          reply: 'Your condescension does me the highest credit.',
+          effect: 'disarmed', moodLabel: 'Flattered', regardDelta: 1
+        }
+      ],
+      caroline: [
+        {
+          tone: 'Mention Darcy (Needle)',
+          line: 'Mr Darcy seems unusually attentive to our side of the table tonight.',
+          reply: 'Indeed? Let us see whether your cards hold his attention as well.',
+          effect: 'overbid', moodLabel: 'Provoked · Overplays', regardDelta: -1
+        },
+        {
+          tone: 'Flatter (Bait)',
+          line: 'A London player of your poise will surely outbid the country table.',
+          reply: 'Naturally. One does not travel from town to call timidly.',
+          effect: 'overbid', moodLabel: 'Proud · Overplays', regardDelta: 1
+        },
+        {
+          tone: 'Cool Poise',
+          line: 'An impeccably composed hand, Miss Bingley.',
+          reply: 'At least someone in the room possesses proper discernment.',
+          effect: 'disarmed', moodLabel: 'Placated', regardDelta: 1
+        }
+      ]
+    };
+
+    let whisperTimer = null;
+    function showPlayerWhisper(text) {
+      const el = document.getElementById('player-whisper');
+      if (!el) return;
+      el.textContent = `“${text}”`;
+      el.classList.add('visible');
+      clearTimeout(whisperTimer);
+      whisperTimer = setTimeout(() => el.classList.remove('visible'), 2500);
+    }
+
+    function nudgeSpeakablePortraits() {
+      if (!isCompanyActive()) return;
+      if (match.remarksLeft <= 0) {
+        showToast('No remarks left this evening');
+        return;
+      }
+      ['north', 'west', 'east'].forEach(pos => {
+        const w = document.getElementById(`wrap-${pos}`);
+        if (w && !match.spokeThisHand[pos]) {
+          w.classList.remove('pulse-hint');
+          void w.offsetWidth;
+          w.classList.add('pulse-hint');
+        }
+      });
+      showToast('Tap any portrait across the table to have a word');
+    }
+
+    function openRemarkModal(seat) {
+      if (!isCompanyActive()) return;
+      if (match.remarksLeft <= 0) {
+        showToast('No remarks remaining this evening');
+        return;
+      }
+      if (match.spokeThisHand[seat]) {
+        showToast(`You have already spoken to ${CHARACTERS[match.seats[seat]].shortName} this hand`);
+        return;
+      }
+      const charId = match.seats[seat];
+      const char = CHARACTERS[charId];
+      const opts = REMARK_CATALOG[charId] || REMARK_CATALOG.darcy;
+      match.remarkModalOpen = true;
+      match.remarkTargetSeat = seat;
+
+      document.getElementById('remark-img').src = PORTRAITS[charId];
+      document.getElementById('remark-kicker').textContent = match.cBids[seat] == null
+        ? 'A Word Before Their Call'
+        : 'A Word Across the Table';
+      document.getElementById('remark-name').textContent = char.name;
+      document.getElementById('remark-regard').textContent = `Disposition toward you: ${getRegardLabel(charId)}`;
+      document.getElementById('remark-foot-note').textContent = `${match.remarksLeft} ${match.remarksLeft === 1 ? 'remark' : 'remarks'} remaining this evening.`;
+
+      document.getElementById('remark-choices').innerHTML = opts.map((o, i) => `
+        <button type="button" class="remark-btn" onclick="chooseRemark(${i})">
+          <span class="remark-tone">${o.tone}</span>
+          <span class="remark-quote">&ldquo;${o.line}&rdquo;</span>
+        </button>
+      `).join('');
+
+      document.getElementById('remark-modal').classList.remove('hidden');
+    }
+
+    function closeRemarkModal() {
+      match.remarkModalOpen = false;
+      match.remarkTargetSeat = null;
+      const el = document.getElementById('remark-modal');
+      if (el) el.classList.add('hidden');
+    }
+
+    function chooseRemark(idx) {
+      const seat = match.remarkTargetSeat;
+      if (!seat) return;
+      const charId = match.seats[seat];
+      const opts = REMARK_CATALOG[charId] || REMARK_CATALOG.darcy;
+      const choice = opts[idx];
+      if (!choice) return;
+
+      closeRemarkModal();
+      match.remarksLeft = Math.max(0, match.remarksLeft - 1);
+      match.spokeThisHand[seat] = true;
+      match.seatMood[seat] = { kind: choice.effect, label: choice.moodLabel };
+
+      const prevReg = appState.regard[charId] || 0;
+      appState.regard[charId] = Math.max(-2, Math.min(4, prevReg + (choice.regardDelta || 0)));
+      saveAppState();
+
+      showPlayerWhisper(choice.line);
+      renderTable();
+      scheduleTask(() => {
+        deliverSpeech(seat, choice.reply, 3400);
+      }, 420);
+    }
+
+    function triggerOpeningCompanyBanter() {
+      if (!isCompanyActive() || match.handNum !== 1) return;
+      const sIds = { north: match.seats.north, west: match.seats.west, east: match.seats.east };
+      const seatOf = (id) => ['north', 'west', 'east'].find(p => sIds[p] === id) || null;
+      const visited = appState.visitedHouses || [];
+      const hId = match.activeHouse ? match.activeHouse.id : 'quick';
+
+      const darcySeat = seatOf('darcy');
+      const wickhamSeat = seatOf('wickham');
+      const cathSeat = seatOf('catherine');
+      const carolineSeat = seatOf('caroline');
+      const mrsBSeat = seatOf('mrs_bennet');
+
+      if (darcySeat && wickhamSeat) {
+        scheduleTask(() => deliverSpeech(wickhamSeat, 'How unexpected to share a table with Mr Darcy.', 3200), 500);
+        scheduleTask(() => deliverSpeech(darcySeat, 'Do try to count your tricks accurately tonight, Mr Wickham.', 3600), 2700);
+        return;
+      }
+      if (hId === 'bath' && wickhamSeat && visited.includes('meryton')) {
+        scheduleTask(() => deliverSpeech(wickhamSeat, 'Nice to see you again after Meryton. Bath is less forgiving with Spades.', 3600), 550);
+        return;
+      }
+      if (hId === 'netherfield' && darcySeat && visited.includes('meryton')) {
+        scheduleTask(() => deliverSpeech(darcySeat, 'I hear you played Mr Wickham at Meryton. He is generous with everything except the truth.', 3800), 550);
+        return;
+      }
+      if (hId === 'rosings' && cathSeat && darcySeat) {
+        scheduleTask(() => deliverSpeech(cathSeat, 'Mr Darcy, show our guest how proper whist is conducted.', 3000), 450);
+        const darcyWarm = (appState.regard.darcy || 0) >= 1;
+        scheduleTask(() => deliverSpeech(darcySeat, darcyWarm ? 'I rather think our guest needs no instruction, Aunt.' : 'Let the cards speak first, Aunt.', 3400), 2600);
+        return;
+      }
+      if (hId === 'pemberley' && darcySeat) {
+        const darcyFond = (appState.regard.darcy || 0) >= 2;
+        scheduleTask(() => deliverSpeech(darcySeat, darcyFond ? 'I confess I hoped you would claim this chair at Pemberley.' : 'Welcome to Pemberley. You have earned your place at this table.', 3600), 550);
+        return;
+      }
+      if (hId === 'netherfield' && carolineSeat) {
+        scheduleTask(() => deliverSpeech(carolineSeat, 'Do watch how Mr Darcy bids. It is quite an education.', 3400), 550);
+        return;
+      }
+      if (hId === 'longbourn' && mrsBSeat) {
+        scheduleTask(() => deliverSpeech(mrsBSeat, 'Do sit by the fire! Jane, show our guest how warmly Longbourn plays.', 3400), 550);
+        return;
+      }
+      if (match.mode === 'quick' && darcySeat) {
+        const darcyWarm = (appState.regard.darcy || 0) >= 1;
+        scheduleTask(() => deliverSpeech(darcySeat, darcyWarm ? 'Back for another hand? I shall guard my Hearts more carefully.' : 'Seven cards, then. Let us see what you make of them.', 3400), 550);
+      }
+    }
+
+    function estimateContractBid(hand, trumpSuit, style, aiSkill, mood) {
       let est = 0;
       if (!trumpSuit) {
         hand.forEach(c => {
@@ -3059,8 +3658,11 @@
       if (style === 'eager') est += 0.22;
       if (style === 'disciplined') est -= 0.08;
       if (style === 'gentle') est -= 0.14;
-      if (aiSkill < 0.85) est += (Math.random() - 0.45) * (1 - aiSkill) * 1.4;
-      return Math.max(0, Math.min(hand.length, Math.round(est)));
+      if (aiSkill < 0.85 && (!mood || mood.kind !== 'sharp')) est += (Math.random() - 0.45) * (1 - aiSkill) * 1.4;
+      let bid = Math.max(0, Math.min(hand.length, Math.round(est)));
+      if (mood && mood.kind === 'overbid') bid = Math.min(hand.length, bid + 1);
+      else if (mood && mood.kind === 'disarmed' && bid > 0) bid = Math.max(0, bid - 1);
+      return bid;
     }
 
     function decideContractPlay(seat, exactOnly) {
@@ -3071,10 +3673,25 @@
       const bid = match.cBids[seat] != null ? match.cBids[seat] : 0;
       const won = match.cTricks[seat] || 0;
       const needMore = won < bid;
+      const mood = !exactOnly ? match.seatMood[seat] : null;
 
       if (legal.length === 1) return { card: legal[0], reason: `Only legal play: ${RANK_LABELS[legal[0].rank]}${legal[0].suit}.` };
-      if (!exactOnly && match.mode === 'season' && match.aiSkill < 0.82 && Math.random() > match.aiSkill + 0.12) {
+      if (!exactOnly && (!mood || mood.kind !== 'sharp') && match.mode === 'season' && match.aiSkill < 0.82 && Math.random() > match.aiSkill + 0.12) {
         return { card: legal[Math.floor(Math.random() * legal.length)], reason: '' };
+      }
+
+      // Flattered / Provoked opponents play boldly even after making contract (risking an unwanted extra trick!)
+      if (!needMore && mood && mood.kind === 'overbid' && trick.length > 0 && Math.random() < 0.55) {
+        const ledSuit = trick[0].card.suit;
+        const winSoFar = currentTrickWinner(trick);
+        const greedyWinners = legal.filter(c => cardBeats(c, winSoFar.card, ledSuit, trump)).sort((a, b) => a.rank - b.rank);
+        if (greedyWinners.length > 0) return { card: greedyWinners[0], reason: '' };
+      }
+
+      // Disarmed opponents occasionally hesitate and lead/follow slightly softer when trying to win
+      if (needMore && mood && mood.kind === 'disarmed' && legal.length >= 2 && Math.random() < 0.42) {
+        const sorted = legal.slice().sort((a, b) => a.rank - b.rank);
+        return { card: sorted[Math.floor(sorted.length / 2)], reason: '' };
       }
 
       if (!needMore) {
@@ -3137,6 +3754,7 @@
       match.handNum = 0; match.dealerIdx = 3;
       match.cSchedule = [{ roundNum: 1, handSize: 7, trumpSuit: SUITS[Math.floor(Math.random() * SUITS.length)] }];
       match.cRoundIdx = 0; match.cHistory = [];
+      match.remarksLeft = 2;
       match.cScores = { south: 0, west: 0, north: 0, east: 0 };
       match.tableWinnerBonus = { south: 0, west: 0, north: 0, east: 0 };
 
@@ -3158,6 +3776,7 @@
       match.cSchedule = getContractSchedule('daily');
       match.cRoundIdx = 0; match.cHistory = [];
       match.usedHintInDaily = false;
+      match.remarksLeft = 0;
       match.cScores = { south: 0, west: 0, north: 0, east: 0 };
       match.tableWinnerBonus = { south: 0, west: 0, north: 0, east: 0 };
 
@@ -3183,6 +3802,7 @@
       match.handNum = 0; match.dealerIdx = 3;
       match.cSchedule = getContractSchedule(house.length || 'full');
       match.cRoundIdx = 0; match.cHistory = [];
+      match.remarksLeft = 2;
       match.cScores = { south: 0, west: 0, north: 0, east: 0 };
       match.tableWinnerBonus = { south: 0, west: 0, north: 0, east: 0 };
 
@@ -3191,6 +3811,10 @@
       document.getElementById('chapter-curtain').classList.add('hidden');
       document.getElementById('summary-modal').classList.add('hidden');
       dealNewHand(false);
+      if (!appState.visitedHouses.includes(house.id)) {
+        appState.visitedHouses.push(house.id);
+        saveAppState();
+      }
     }
 
     function setupStorySceneState() {
@@ -3243,7 +3867,7 @@
        DEAL & CLOCKWISE LIVE BIDDING
     ========================================================================= */
     function dealNewHand(replayExact) {
-      clearScheduledTasks(); clearSpeeches(); hideCoach();
+      clearScheduledTasks(); clearSpeeches(); hideCoach(); closeRemarkModal();
       document.getElementById('bid-strip').classList.add('hidden');
       if (!replayExact) match.handNum++;
 
@@ -3260,6 +3884,8 @@
       match.cBids = { south: null, west: null, north: null, east: null };
       match.cTricks = { south: 0, west: 0, north: 0, east: 0 };
       match.currentTrick = []; match.playedCards = []; match.hintedCardId = null; match.remarksThisHand = 0;
+      match.seatMood = { north: null, west: null, east: null };
+      match.spokeThisHand = { north: false, west: false, east: false };
 
       match.bidOrder = [];
       let s = nextSeat(dealerSeat);
@@ -3269,10 +3895,19 @@
       renderTable();
       const trumpLabel = match.trumpSuit ? `${SUIT_NAMES[match.trumpSuit]} (${match.trumpSuit}) are Trumps` : 'No Trumps';
       setTrickStatus(`${match.handSize} ${match.handSize === 1 ? 'card' : 'cards'} dealt · ${trumpLabel}`);
-      scheduleTask(() => advanceContractBidding(), 450);
+      if (match.handNum === 1 && isCompanyActive()) {
+        triggerOpeningCompanyBanter();
+        scheduleTask(() => advanceContractBidding(), 1550);
+      } else {
+        scheduleTask(() => advanceContractBidding(), 450);
+      }
     }
 
     function advanceContractBidding() {
+      if (match.remarkModalOpen) {
+        scheduleTask(() => advanceContractBidding(), 350);
+        return;
+      }
       if (match.bidCursor >= 4) {
         document.getElementById('bid-strip').classList.add('hidden');
         match.phase = 'play'; match.turn = match.bidOrder[0]; match.busy = (match.turn !== 'south');
@@ -3296,8 +3931,13 @@
         showBidStrip(forbiddenBid);
       } else {
         scheduleTask(() => {
+          if (match.remarkModalOpen) {
+            scheduleTask(() => advanceContractBidding(), 350);
+            return;
+          }
           const char = CHARACTERS[match.seats[bidder]];
-          let b = estimateContractBid(match.hands[bidder], match.trumpSuit, char.style, match.aiSkill);
+          const mood = isCompanyActive() ? match.seatMood[bidder] : null;
+          let b = estimateContractBid(match.hands[bidder], match.trumpSuit, char.style, match.aiSkill, mood);
           let hooked = false;
           if (b === forbiddenBid) { hooked = true; b = (b > 0) ? b - 1 : b + 1; }
           match.cBids[bidder] = b; match.bidCursor++;
@@ -3393,6 +4033,11 @@
         : (isDaily ? 'The Daily Table · Pemberley' : (isSeason ? `${match.activeHouse.name} · ${match.activeHouse.difficulty}` : 'Single Hand'));
 
       document.getElementById('btn-scorecard').style.display = hasScorecard ? 'inline-block' : 'none';
+      const compBtn = document.getElementById('btn-company-toggle');
+      if (compBtn) {
+        compBtn.style.display = (isDaily || isStory) ? 'none' : 'inline-block';
+        compBtn.textContent = appState.tableMode === 'company' ? 'Company' : 'Pure Cards';
+      }
       document.getElementById('btn-exit-table').textContent = isSeason ? 'The Season' : 'Parlour';
 
       const objBar = document.getElementById('story-objective-bar');
@@ -3432,12 +4077,30 @@
       }
 
       const dealerSeat = SEATS[match.dealerIdx];
+      const companyOn = isCompanyActive();
       ['north', 'west', 'east'].forEach(pos => {
         document.getElementById(`ensemble-${pos}`).classList.toggle('active-turn', match.turn === pos);
         document.getElementById(`dealer-${pos}`).classList.toggle('hidden', isStory || dealerSeat !== pos);
         document.getElementById(`pts-${pos}`).textContent = hasScorecard ? `${match.cScores[pos]} pts` : (isStory && pos === 'north' ? 'Target' : '');
         document.getElementById(`tray-${pos}`).innerHTML = buildCountersHtml(match.cBids[pos], match.cTricks[pos], match.phase === 'play');
         document.getElementById(`fan-${pos}`).innerHTML = Array(match.hands[pos].length).fill('<div class="ai-card-back"></div>').join('');
+        const wrapEl = document.getElementById(`wrap-${pos}`);
+        if (wrapEl) {
+          const canSpeak = companyOn && match.remarksLeft > 0 && !match.spokeThisHand[pos];
+          wrapEl.classList.toggle('speakable', canSpeak);
+          wrapEl.title = canSpeak ? `Have a word with ${CHARACTERS[match.seats[pos]].name}` : '';
+        }
+        const moodEl = document.getElementById(`mood-${pos}`);
+        if (moodEl) {
+          const m = companyOn ? match.seatMood[pos] : null;
+          if (m) {
+            moodEl.textContent = m.label;
+            moodEl.className = `mood-whisper visible tone-${m.kind}`;
+          } else {
+            moodEl.textContent = '';
+            moodEl.className = 'mood-whisper';
+          }
+        }
       });
 
       const winEntry = match.currentTrick.length === 4 ? currentTrickWinner(match.currentTrick) : null;
@@ -3469,6 +4132,20 @@
       document.getElementById('dealer-south').classList.toggle('hidden', isStory || dealerSeat !== 'south');
       document.getElementById('tray-south').innerHTML = buildCountersHtml(match.cBids.south, match.cTricks.south, match.phase === 'play');
       document.getElementById('btn-hint').disabled = !isPlayerTurn;
+
+      const remPill = document.getElementById('remarks-pill');
+      if (remPill) {
+        if (companyOn) {
+          remPill.classList.remove('hidden');
+          remPill.classList.toggle('spent', match.remarksLeft <= 0);
+          document.getElementById('remark-pips').innerHTML = [0, 1].map(i => `<span class="remark-pip ${i >= match.remarksLeft ? 'used' : ''}"></span>`).join('');
+          document.getElementById('remarks-pill-txt').textContent = match.remarksLeft > 0
+            ? `${match.remarksLeft} ${match.remarksLeft === 1 ? 'Remark' : 'Remarks'}`
+            : '0 Remarks';
+        } else {
+          remPill.classList.add('hidden');
+        }
+      }
     }
 
     function showWhistHint() {
@@ -3599,6 +4276,10 @@
     }
 
     function runAiTurn() {
+      if (match.remarkModalOpen) {
+        scheduleTask(() => runAiTurn(), 350);
+        return;
+      }
       if (match.phase !== 'play' || match.turn === 'south') return;
       const choice = decideContractPlay(match.turn, match.mode === 'story');
       playCard(match.turn, choice.card.id);
@@ -3875,6 +4556,7 @@
         closeRulesModal();
         closeDailyModal();
         closeMembershipModal();
+        closeRemarkModal();
         if (window._scorecardReadOnly) closeSummaryModal();
       }
     });
